@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structured Programming ও OOP — সম্পূর্ণ লেকচার শিট</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1e293b;--muted:#64748b;--line:#e2e8f0;--pri:#4f46e5;--pri2:#7c3aed;--acc:#0891b2;--ok:#059669;--warn:#d97706;--bad:#dc2626;--code:#0f172a;--soft:#eef2ff;--h3:#4338ca}
+html.dark{--bg:#0b1120;--card:#131c2e;--text:#e2e8f0;--muted:#94a3b8;--line:#24324a;--soft:#1e1b4b;--h3:#a5b4fc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:16.5px;transition:background .3s,color .3s}
+.mono,code,.log,.cell,.hc,.mem,.vbox{font-family:'JetBrains Mono',Consolas,monospace}
+code{background:var(--soft);color:var(--pri);padding:1px 6px;border-radius:6px;font-size:.88em}
+html.dark code{color:#c7d2fe}
+a{color:var(--pri)}
+/* ---------- top bar & sidebar ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--pri),var(--acc));z-index:100}
+.topbar{position:fixed;top:0;left:0;right:0;height:58px;display:flex;align-items:center;gap:10px;padding:0 12px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:50}
+html.dark .topbar{background:rgba(11,17,32,.88)}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:18px;flex:none;transition:transform .2s}
+.icon-btn:hover{transform:scale(1.06)}
+.burger span{display:block;width:20px;height:2.5px;background:currentColor;margin:4px 0;border-radius:2px;transition:.3s}
+.burger:hover span:nth-child(2){width:14px}
+.brand{font-weight:700;flex:1;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:var(--muted);font-weight:500}
+#overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:70}
+#overlay.show{opacity:1;pointer-events:auto}
+#sidebar{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--card);z-index:80;transform:translateX(-105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:10px 0 40px rgba(0,0,0,.2)}
+#sidebar.open{transform:none}
+.sb-head{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 8px;font-weight:700;font-size:18px}
+.sb-head .logo{background:linear-gradient(135deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#menuSearch{margin:4px 14px 8px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:15px}
+#menuList{list-style:none;margin:0;padding:4px 10px 24px;overflow-y:auto;flex:1}
+#menuList a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--text);text-decoration:none;font-size:15px;line-height:1.4;opacity:0;transform:translateX(-18px);transition:opacity .3s,transform .3s,background .2s}
+#sidebar.open #menuList a{opacity:1;transform:none}
+#menuList a:hover{background:var(--bg)}
+#menuList a.active{background:var(--soft);color:var(--pri);font-weight:600}
+html.dark #menuList a.active{color:#c7d2fe}
+.num{min-width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--pri);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+html.dark .num{color:#c7d2fe}
+#menuList a.active .num{background:var(--pri);color:#fff}
+#toTop{position:fixed;right:16px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(79,70,229,.4);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+#toTop.show{opacity:1;pointer-events:auto}
+/* ---------- layout ---------- */
+main{max-width:960px;margin:0 auto;padding:76px 14px 70px}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#0891b2);color:#fff;border-radius:22px;padding:28px 22px;position:relative;overflow:hidden}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,5.2vw,38px);line-height:1.3;position:relative}
+.hero p{margin:0;opacity:.92;position:relative}
+.hero .sym{position:absolute;font-family:'JetBrains Mono',monospace;font-weight:600;opacity:.16;animation:floaty 6s ease-in-out infinite;font-size:34px}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(8deg)}}
+.roadmap{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:18px;position:relative}
+.roadmap a{background:rgba(255,255,255,.14);color:#fff;padding:5px 12px;border-radius:999px;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.28);transition:.35s}
+.roadmap a.active{background:#fff;color:#4f46e5;transform:scale(1.08);font-weight:700}
+.roadmap .ar{opacity:.65;font-size:13px}
+.topic{scroll-margin-top:70px;margin-top:40px}
+.topic-head{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.topic-num{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none;box-shadow:0 8px 18px rgba(79,70,229,.3)}
+.topic h2{margin:0;font-size:clamp(20px,4.4vw,28px);line-height:1.35}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.js .card{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.js .card.show{opacity:1;transform:none}
+.card h3{margin:0 0 8px;font-size:19.5px;color:var(--h3)}
+.card h4{margin:14px 0 6px;font-size:17px}
+.card p{margin:8px 0}
+.card ul,.card ol{padding-left:22px;margin:8px 0}
+.def{border-left:5px solid var(--pri);background:var(--soft);padding:12px 14px;border-radius:0 12px 12px 0;margin:10px 0}
+.box{padding:12px 14px;border-radius:12px;margin:10px 0;border:1px solid}
+.tip{background:rgba(5,150,105,.08);border-color:rgba(5,150,105,.35)}
+.warn{background:rgba(217,119,6,.09);border-color:rgba(217,119,6,.4)}
+.danger{background:rgba(220,38,38,.07);border-color:rgba(220,38,38,.35)}
+.analogy{background:rgba(8,145,178,.08);border-color:rgba(8,145,178,.4)}
+.bridge{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(90deg,rgba(124,58,237,.12),transparent);border:1px dashed var(--pri2);border-radius:14px;padding:12px 14px;margin:14px 0 0}
+.bridge .bi{font-size:22px;animation:nudgeX 1.2s infinite}
+@keyframes nudgeX{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);margin:12px 0;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:540px;font-size:15px;line-height:1.55}
+th{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;text-align:left;padding:10px 12px;font-weight:600;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:rgba(99,102,241,.045)}
+td:first-child{font-weight:600}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin:-6px 0 6px;display:none}
+@media(max-width:640px){.scroll-hint{display:block}}
+/* ---------- code ---------- */
+.code{background:var(--code);border-radius:14px;overflow:hidden;margin:12px 0;border:1px solid #1e293b}
+.code-head{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#111827;color:#94a3b8;font-size:13px}
+.dots i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.dots i:nth-child(1){background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#34d399}
+.copy{margin-left:auto;background:#1f2937;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:2px 10px;cursor:pointer;font-family:inherit;font-size:12.5px}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;color:#e2e8f0;font:13.5px/1.7 'JetBrains Mono',Consolas,'Hind Siliguri',monospace}
+.code pre code{background:none;color:inherit;padding:0;border-radius:0;font-size:inherit}
+.kw{color:#c084fc}.ty{color:#38bdf8}.st{color:#86efac}.cm{color:#7c8ba1;font-style:italic}.nu{color:#fbbf24}.pp{color:#f472b6}.fn{color:#60a5fa}
+.output{background:#03261e;color:#a7f3d0;border-radius:12px;margin:-4px 0 12px;overflow:hidden;border:1px solid #064e3b}
+.output .oh{padding:5px 12px;background:#064e3b;color:#6ee7b7;font-size:12.5px}
+.output pre{margin:0;padding:10px 14px;overflow-x:auto;font:13.5px/1.6 'JetBrains Mono',monospace}
+/* ---------- demo widgets ---------- */
+.demo{border:2px dashed var(--pri);border-radius:18px;padding:16px;margin:16px 0;background:linear-gradient(180deg,var(--soft),transparent 70%)}
+.demo-title{font-weight:700;color:var(--pri);display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+html.dark .demo-title{color:#c7d2fe}
+.live{font-size:11.5px;background:var(--bad);color:#fff;padding:1px 8px;border-radius:999px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.45}}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.btn{border:0;border-radius:10px;padding:7px 13px;font-family:'JetBrains Mono','Hind Siliguri',monospace;font-size:13.5px;font-weight:600;cursor:pointer;background:var(--pri);color:#fff;transition:transform .12s,box-shadow .2s,filter .2s;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.alt{background:var(--acc)}.btn.ok{background:var(--ok)}.btn.bad{background:var(--bad)}.btn.wr{background:var(--warn)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none;font-family:inherit}
+.inp{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--card);color:var(--text);width:92px}
+.inp.w{width:150px}
+.log{background:var(--code);color:#e2e8f0;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.65;min-height:46px;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+.log .e{color:#fca5a5}.log .g{color:#86efac}.log .y{color:#fde68a}.log .c{color:#7dd3fc}
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* flow steps */
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;justify-content:center;margin:12px 0}
+.fstep{flex:1 1 110px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;font-size:14px;line-height:1.45;transition:all .4s}
+.fstep .ico{font-size:26px;display:block;margin-bottom:2px}
+.fstep small{color:var(--muted);display:block;font-size:12px}
+.fstep.active{border-color:var(--pri);background:var(--soft);transform:translateY(-5px) scale(1.04);box-shadow:0 10px 22px rgba(79,70,229,.25)}
+.farrow{align-self:center;color:var(--pri);font-weight:700;font-size:20px;animation:blink 1.1s infinite}
+.farrow::after{content:'➜'}
+@media(max-width:600px){.flow.vsm{flex-direction:column}.flow.vsm .farrow::after{content:'⬇'}.flow.vsm .fstep{flex:none}}
+/* variable box */
+.var-box{display:inline-flex;flex-direction:column;border:3px solid var(--pri);border-radius:16px;overflow:hidden;min-width:170px;text-align:center;background:var(--card)}
+.var-box .vn{background:var(--pri);color:#fff;font-weight:700;padding:4px}
+.var-box .vv{font:700 34px 'JetBrains Mono',monospace;padding:8px}
+.var-box .va,.var-box .vt{font-size:12.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;padding:2px}
+/* data type bars */
+.dt-row{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.dt-track{background:var(--bg);border-radius:999px;height:18px;overflow:hidden;border:1px solid var(--line)}
+.dt-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--pri),var(--acc));transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.card.show .dt-fill{width:var(--w)}
+.class-tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ct{border-radius:14px;padding:12px;color:#fff}
+.ct b{display:block;font-size:16px;margin-bottom:4px}
+/* array cells */
+.cells{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.cell{width:62px;border:2px solid var(--pri);border-radius:10px;text-align:center;background:var(--card);transition:all .3s;overflow:hidden}
+.cell .cv{font-weight:700;font-size:18px;padding:6px 0}
+.cell .ci{background:var(--soft);font-size:12px;color:var(--pri)}
+.cell .ca{font-size:11px;color:var(--muted);padding:2px 0}
+.cell.hi{transform:translateY(-9px);border-color:var(--warn);box-shadow:0 9px 18px rgba(217,119,6,.35)}
+.cell.done{border-color:var(--ok)}
+.cell.nul{border-color:var(--muted);border-style:dashed}
+.cell.nul .cv{color:var(--muted);font-size:14px;padding:9px 0}
+.cell.new{border-color:var(--ok);animation:pop .45s}
+.cell.diff{border-color:var(--bad);background:rgba(220,38,38,.1)}
+.str .cell{width:46px}
+.str .cell .cv{font-size:17px}
+/* pointer */
+.ptr-wrap{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.mem{border:2px solid var(--pri);border-radius:14px;min-width:128px;text-align:center;overflow:hidden;background:var(--card);transition:.3s}
+.mem .mn{background:var(--pri);color:#fff;font-weight:700;padding:3px 8px;font-size:14px}
+.mem .mv{font-size:26px;font-weight:700;padding:8px}
+.mem .ma{font-size:12px;color:var(--muted);padding:2px 6px 6px}
+.mem.p{border-color:var(--warn)}.mem.p .mn{background:var(--warn)}
+.parrow{width:84px;height:5px;position:relative;background:repeating-linear-gradient(90deg,var(--warn) 0 9px,transparent 9px 15px);background-size:15px 5px;animation:dash .5s linear infinite;transition:opacity .3s}
+.parrow::after{content:'';position:absolute;right:-4px;top:-7px;border-left:13px solid var(--warn);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.parrow.off{opacity:.12;animation:none}
+@keyframes dash{to{background-position:15px 0}}
+/* struct/union layout */
+.layout{display:flex;height:52px;border-radius:10px;overflow:hidden;border:2px solid var(--line);font-size:12.5px;margin:8px 0;font-family:'JetBrains Mono',monospace}
+.seg{display:grid;place-items:center;color:#fff;text-align:center;line-height:1.25;border-right:2px solid rgba(255,255,255,.6)}
+.seg.pad{background:repeating-linear-gradient(45deg,#94a3b8 0 6px,#cbd5e1 6px 12px);color:#334155}
+.ulayout{position:relative;height:118px;border:2px solid var(--line);border-radius:10px;margin:8px 0;font-size:12.5px;font-family:'JetBrains Mono',monospace;overflow:hidden}
+.ubar{position:absolute;left:0;height:30px;display:flex;align-items:center;padding-left:8px;color:#fff;border-radius:0 8px 8px 0;transition:.4s;opacity:.55}
+.ubar.on{opacity:1;box-shadow:0 0 0 3px rgba(250,204,21,.8)}
+.bytes{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.byte{width:60px;text-align:center;border:2px solid var(--acc);border-radius:8px;padding:4px 0;font:600 14px 'JetBrains Mono',monospace;transition:.3s}
+.byte small{display:block;font-size:10.5px;color:var(--muted);font-weight:400}
+/* heap */
+.heap{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:10px 0}
+@media(max-width:600px){.heap{grid-template-columns:repeat(5,1fr)}}
+.hc{aspect-ratio:1;border-radius:9px;border:2px dashed var(--line);display:grid;place-items:center;font-size:11.5px;transition:all .35s;text-align:center;line-height:1.1;overflow:hidden}
+.hc.sys{background:#cbd5e1;border:2px solid #94a3b8;color:#475569}
+.hc.m{background:#fee2e2;border:2px solid #f87171;color:#991b1b;animation:drop .4s}
+.hc.c{background:#d1fae5;border:2px solid #34d399;color:#065f46}
+.hc.leak{background:#7f1d1d;border:2px solid #ef4444;color:#fecaca;animation:pulseR 1.2s infinite}
+.hc.cleaning{animation:sparkle .5s}
+@keyframes drop{from{transform:translateY(-20px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes sparkle{0%{filter:brightness(1)}50%{filter:brightness(1.6);transform:scale(1.15)}100%{filter:none}}
+@keyframes pulseR{50%{box-shadow:0 0 0 4px rgba(239,68,68,.35)}}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+.legend span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+/* svg illustration */
+.illus{width:100%;height:auto;display:block;border-radius:14px;background:var(--soft)}
+.twinkle{animation:twinkle 1.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-6deg)}}
+.dashmove{stroke-dasharray:8 7;animation:dashsvg 1s linear infinite}
+@keyframes dashsvg{to{stroke-dashoffset:-15}}
+/* call by */
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.frame{border:2px solid var(--pri);border-radius:14px;padding:10px;text-align:center;transition:opacity .4s,border-color .3s;background:var(--card)}
+.frame h4{margin:0 0 8px;font:600 13px 'JetBrains Mono',monospace;color:var(--pri)}
+.frame.fn{border-color:var(--warn)}
+.frame.fn h4{color:var(--warn)}
+.frame.dim{opacity:.35}
+.vars{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.vbox{border:2px solid var(--line);border-radius:10px;min-width:74px;padding:4px 6px;transition:.3s}
+.vbox b{display:block;font-size:12.5px;color:var(--muted)}
+.vbox span{font-size:20px;font-weight:700}
+.vbox.link{border-color:var(--ok);box-shadow:0 0 0 3px rgba(5,150,105,.25)}
+.vbox.cp{border-color:var(--warn)}
+/* inc/dec */
+.steps{list-style:none;padding:0;margin:8px 0}
+.steps li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:7px 12px;margin:6px 0;animation:slideIn .45s both}
+.steps li:nth-child(2){animation-delay:.5s}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+/* OOP factory */
+.class-card{max-width:330px;margin:0 auto;border:2px dashed #3b82f6;border-radius:16px;padding:12px 14px;background:linear-gradient(rgba(59,130,246,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.08) 1px,transparent 1px);background-size:16px 16px;font-family:'JetBrains Mono',monospace;font-size:13.5px}
+.class-card .cn{font-weight:700;color:#3b82f6;font-size:16px;text-align:center}
+.class-card .sec{font-size:12px;color:var(--muted);margin-top:6px}
+.objs{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-top:14px}
+.obj{border-radius:14px;padding:10px;color:#fff;font-size:13px;font-family:'JetBrains Mono',monospace;animation:stamp .6s cubic-bezier(.2,1.4,.4,1);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.obj .on{font-weight:700;font-size:14px;border-bottom:1px solid rgba(255,255,255,.35);margin-bottom:4px;padding-bottom:3px}
+.obj button{margin-top:6px;margin-right:4px;background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:7px;font:600 11.5px 'JetBrains Mono',monospace;padding:3px 7px;cursor:pointer}
+.obj .bub{margin-top:6px;background:rgba(0,0,0,.25);border-radius:8px;padding:4px 7px;font-size:12px;min-height:20px}
+@keyframes stamp{from{transform:translateY(-70px) scale(.3);opacity:0}to{transform:none;opacity:1}}
+/* encapsulation */
+.capsule{display:flex;max-width:440px;margin:14px auto;height:76px;border-radius:999px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.18);animation:bob 3s ease-in-out infinite}
+.capsule div{flex:1;display:grid;place-items:center;color:#fff;font-weight:600;text-align:center;line-height:1.3;font-size:14px;padding:0 10px}
+.vault{display:flex;align-items:center;gap:14px;border:2px solid var(--ok);border-radius:16px;padding:12px 14px;background:var(--card);flex-wrap:wrap}
+.vault .lock{font-size:34px}
+.vault .bal{font:700 26px 'JetBrains Mono',monospace;color:var(--ok)}
+/* abstraction */
+.hidden-steps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.hidden-steps span{background:#334155;color:#e2e8f0;padding:4px 10px;border-radius:8px;font:12.5px 'JetBrains Mono',monospace;opacity:.25;transition:.3s}
+.hidden-steps span.on{opacity:1;background:var(--warn);color:#fff;transform:scale(1.06)}
+/* inheritance */
+.tree{display:flex;flex-direction:column;align-items:center}
+.node{padding:8px 14px;border-radius:12px;background:var(--pri);color:#fff;font-weight:600;text-align:center;font-size:14.5px;line-height:1.4}
+.node small{display:block;font-weight:400;opacity:.9;font-family:'JetBrains Mono',monospace;font-size:12px}
+.conn{width:3px;height:36px;background:var(--line);position:relative;margin:0 auto}
+.conn::after{content:'';position:absolute;left:-4px;width:11px;height:11px;border-radius:50%;background:var(--warn);animation:drip 1.6s infinite}
+@keyframes drip{from{top:-4px;opacity:1}to{top:30px;opacity:0}}
+.children{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.children>div{display:flex;flex-direction:column;align-items:center}
+.inh-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.mini{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:var(--card)}
+.mini .t{font-weight:700;font-size:14px;margin-bottom:6px}
+.mrow{display:flex;gap:8px;justify-content:center}
+.mb{display:inline-grid;place-items:center;width:32px;height:28px;border-radius:7px;background:var(--pri2);color:#fff;font:700 13px 'JetBrains Mono',monospace}
+.ma{color:var(--warn);font-weight:700;line-height:1.3;font-size:15px}
+/* polymorphism */
+.stage{height:160px;display:grid;place-items:center;background:var(--soft);border-radius:14px;margin:10px 0;position:relative;overflow:hidden}
+.shape{animation:pop .5s}
+.sh-circle{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#f472b6,#db2777)}
+.sh-rect{width:150px;height:95px;border-radius:6px;background:linear-gradient(135deg,#60a5fa,#2563eb)}
+.sh-tri{width:0;height:0;border-left:70px solid transparent;border-right:70px solid transparent;border-bottom:110px solid #f59e0b}
+.sig{display:flex;flex-direction:column;gap:5px;margin:8px 0}
+.sig div{font:13px 'JetBrains Mono',monospace;padding:5px 10px;border-radius:8px;border:1px solid var(--line);transition:.3s}
+.sig div.on{border-color:var(--ok);background:rgba(5,150,105,.12);transform:translateX(6px)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.cheat div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--pri);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.6}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:40px}
+@media(max-width:600px){body{font-size:16px}.card{padding:14px}.demo{padding:12px}.cb-grid{gap:8px}.vbox{min-width:60px}.mem{min-width:104px}.parrow{width:56px}.dt-row{grid-template-columns:86px 1fr 58px;font-size:13.5px}.code pre{font-size:12.5px}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn burger" id="menuBtn" aria-label="মেনু খুলুন"><div><span></span><span></span><span></span></div></button>
+  <div class="brand">C ও OOP লেকচার শিট <small>· Structured → Object Oriented</small></div>
+  <button class="icon-btn" id="themeBtn" aria-label="থিম পরিবর্তন">🌙</button>
+</header>
+<div id="overlay"></div>
+<nav id="sidebar" aria-label="সূচিপত্র">
+  <div class="sb-head"><span class="logo">📚 সূচিপত্র</span><button class="icon-btn" id="closeBtn" aria-label="বন্ধ">✕</button></div>
+  <input id="menuSearch" placeholder="🔍 টপিক খুঁজুন...">
+  <ul id="menuList"></ul>
+</nav>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <span class="sym" style="top:10%;right:6%">{ }</span><span class="sym" style="bottom:12%;right:22%;animation-delay:1s">*p</span><span class="sym" style="top:46%;right:40%;animation-delay:2s">&amp;</span><span class="sym" style="bottom:8%;left:55%;animation-delay:.5s">-&gt;</span>
+  <h1>Structured Programming ও OOP Concept</h1>
+  <p>সম্পূর্ণ লেকচার শিট: সংজ্ঞা, বাস্তব উদাহরণ, কোড, আউটপুট, লাইভ অ্যানিমেশন আর তুলনামূলক টেবিল। উপরের ☰ আইকনে চাপ দিলে বাম পাশ থেকে সূচিপত্র খুলবে।</p>
+  <div class="roadmap flow-chips" id="roadmap"></div>
+</section>
+
+<!-- ================= 1 ================= -->
+<section class="topic" id="s1" data-num="১" data-title="প্রোগ্রামিং কী ও কেন ব্যবহার করা হয়">
+<div class="topic-head"><div class="topic-num">১</div><h2>প্রোগ্রামিং কী? কেন ব্যবহার করা হয়?</h2></div>
+<div class="card">
+  <h3>সংজ্ঞা</h3>
+  <div class="def"><b>প্রোগ্রামিং (Programming)</b> হলো কম্পিউটারকে কোনো নির্দিষ্ট কাজ করানোর জন্য একটি <b>প্রোগ্রামিং ভাষায়</b> ধাপে ধাপে নির্দেশনা (instruction) লেখার প্রক্রিয়া। এই নির্দেশনাগুলোর সমষ্টিকে বলে <b>প্রোগ্রাম (Program)</b>, আর যিনি লেখেন তিনি <b>প্রোগ্রামার</b>।</div>
+  <p>কম্পিউটার নিজে কিছু বোঝে না, সে শুধু <b>0 আর 1</b> (Machine Language) বোঝে। আমরা মানুষের কাছাকাছি ভাষায় (C, C++, Java, Python) কোড লিখি, তারপর <b>Compiler/Interpreter</b> সেটাকে মেশিন ভাষায় অনুবাদ করে।</p>
+  <div class="box analogy"><b>🍳 বাস্তব উদাহরণ:</b> রান্নার রেসিপির কথা ভাবুন। "চাল ধুয়ে নিন → পানি দিন → ২০ মিনিট সেদ্ধ করুন।" রেসিপি হলো <b>প্রোগ্রাম</b>, প্রতিটি লাইন একটি <b>instruction</b>, আর রাঁধুনি হলো <b>কম্পিউটার</b>। ধাপ ভুল হলে খাবারও ভুল হবে, প্রোগ্রামে যাকে বলে <b>bug</b>।</div>
+</div>
+<div class="card">
+  <h3>কোড থেকে আউটপুট: কীভাবে চলে?</h3>
+  <div class="flow vsm" data-speed="1200">
+    <div class="fstep"><span class="ico">🧠</span>সমস্যা/আইডিয়া<small>Algorithm</small></div><span class="farrow"></span>
+    <div class="fstep"><span class="ico">⌨️</span>Source Code<small>hello.c</small></div><span class="farrow"></span>
+    <div class="fstep"><span class="ico">⚙️</span>Compiler<small>gcc hello.c</small></div><span class="farrow"></span>
+    <div class="fstep"><span class="ico">🔢</span>Machine Code<small>0101 1100…</small></div><span class="farrow"></span>
+    <div class="fstep"><span class="ico">🖥️</span>Output<small>Hello, World!</small></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <tr><th>ভাষার স্তর</th><th>উদাহরণ</th><th>বৈশিষ্ট্য</th></tr>
+    <tr><td>Machine Language (Low)</td><td>10110000 01100001</td><td>সরাসরি CPU বোঝে, মানুষের জন্য কঠিন</td></tr>
+    <tr><td>Assembly Language</td><td>MOV AL, 61h</td><td>সংকেত (mnemonic) ব্যবহার করে, Assembler লাগে</td></tr>
+    <tr><td>High-Level Language</td><td>C, C++, Java, Python</td><td>ইংরেজির কাছাকাছি, Compiler/Interpreter লাগে</td></tr>
+  </table></div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Translator</th><th>কাজ</th><th>উদাহরণ</th></tr>
+    <tr><td>Compiler</td><td>পুরো প্রোগ্রাম একবারে অনুবাদ করে, তারপর চালায়</td><td>C, C++</td></tr>
+    <tr><td>Interpreter</td><td>লাইন বাই লাইন অনুবাদ করে ও চালায়</td><td>Python, JavaScript</td></tr>
+    <tr><td>Assembler</td><td>Assembly থেকে Machine Code বানায়</td><td>NASM, MASM</td></tr>
+  </table></div>
+</div>
+<div class="card">
+  <h3>কেন প্রোগ্রামিং ব্যবহার করা হয়?</h3>
+  <ul>
+    <li><b>Automation:</b> বারবার করা কাজ স্বয়ংক্রিয় করা (যেমন: বেতন হিসাব, রেজাল্ট তৈরি)।</li>
+    <li><b>দ্রুততা ও নির্ভুলতা:</b> লক্ষ লক্ষ হিসাব সেকেন্ডে, কোনো ক্লান্তি ছাড়া।</li>
+    <li><b>সমস্যা সমাধান:</b> জটিল সমস্যাকে ছোট ধাপে ভেঙে সমাধান।</li>
+    <li><b>বাস্তব প্রয়োগ:</b> bKash/Nagad লেনদেন, ATM, Google Maps, অনলাইন টিকিট, হাসপাতালের রেকর্ড, গেম, মোবাইল অ্যাপ।</li>
+    <li><b>ডেটা সংরক্ষণ ও বিশ্লেষণ:</b> বিশাল তথ্য সাজানো, খোঁজা, রিপোর্ট বানানো।</li>
+  </ul>
+  <h4>প্রথম C প্রোগ্রাম</h4>
+  <div class="code" data-title="hello.c"><script type="text/plain">
+#include <stdio.h>      // printf() ব্যবহারের জন্য লাইব্রেরি
+
+int main() {            // প্রোগ্রাম এখান থেকেই শুরু হয়
+    printf("Hello, World!\n");
+    return 0;           // 0 মানে প্রোগ্রাম সফলভাবে শেষ
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>Hello, World!</pre></div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> প্রোগ্রাম বড় হলে সব কোড এক জায়গায় লিখলে জট পাকিয়ে যায়। তাই কোডকে সুশৃঙ্খলভাবে সাজানোর পদ্ধতি এলো, যার নাম <b>Structured Programming</b>।</div></div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="topic" id="s2" data-num="২" data-title="Structured Programming কী">
+<div class="topic-head"><div class="topic-num">২</div><h2>Structured Programming কী?</h2></div>
+<div class="card">
+  <h3>সংজ্ঞা</h3>
+  <div class="def"><b>Structured Programming</b> হলো এমন একটি প্রোগ্রামিং পদ্ধতি যেখানে একটি বড় প্রোগ্রামকে ছোট ছোট <b>function/module</b>-এ ভাগ করা হয় এবং প্রোগ্রামের প্রবাহ শুধু তিনটি নিয়ন্ত্রণ কাঠামো দিয়ে চালানো হয়: <b>Sequence, Selection, Iteration</b>। এখানে <code>goto</code> এর মতো এলোমেলো লাফ এড়িয়ে চলা হয়।</div>
+  <p>এটি <b>Top-Down Approach</b> অনুসরণ করে: আগে মূল সমস্যা, তারপর তাকে ছোট ছোট উপ-সমস্যায় ভাগ করা হয়। উদাহরণ ভাষা: <b>C, Pascal, FORTRAN, ALGOL</b>।</p>
+  <h4>Top-Down ভাঙন (Calculator প্রোগ্রাম)</h4>
+  <div class="tree">
+    <div class="node">main()<small>পুরো প্রোগ্রাম</small></div>
+    <div class="conn"></div>
+    <div class="children">
+      <div><div class="node" style="background:var(--acc)">input()<small>সংখ্যা নেওয়া</small></div></div>
+      <div><div class="node" style="background:var(--acc)">calculate()<small>add / sub</small></div></div>
+      <div><div class="node" style="background:var(--acc)">display()<small>ফলাফল দেখানো</small></div></div>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <h3>তিনটি মূল নিয়ন্ত্রণ কাঠামো</h3>
+  <div class="flow" data-speed="1400">
+    <div class="fstep"><span class="ico">⬇️</span><b>Sequence</b><small>একটার পর একটা লাইন চলে</small></div>
+    <div class="fstep"><span class="ico">🔀</span><b>Selection</b><small>if, else, switch: শর্ত অনুযায়ী পথ</small></div>
+    <div class="fstep"><span class="ico">🔁</span><b>Iteration</b><small>for, while, do-while: পুনরাবৃত্তি</small></div>
+  </div>
+  <div class="code" data-title="structured.c"><script type="text/plain">
+#include <stdio.h>
+
+int add(int a, int b) { return a + b; }        // ছোট module ১
+int sub(int a, int b) { return a - b; }        // ছোট module ২
+void showResult(char op, int r) {             // ছোট module ৩
+    printf("Result (%c) = %d\n", op, r);
+}
+
+int main() {
+    int x = 20, y = 8;                 // Sequence
+    showResult('+', add(x, y));
+    showResult('-', sub(x, y));
+
+    if (x > y)                         // Selection
+        printf("x is greater\n");
+
+    for (int i = 1; i <= 3; i++)       // Iteration
+        printf("i = %d\n", i);
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>Result (+) = 28
+Result (-) = 12
+x is greater
+i = 1
+i = 2
+i = 3</pre></div>
+  <div class="grid2">
+    <div class="box tip"><b>✅ সুবিধা</b><ul><li>পড়া ও বোঝা সহজ</li><li>ডিবাগ করা সহজ</li><li>function বারবার ব্যবহার করা যায়</li><li>ছোট-মাঝারি প্রজেক্টে দ্রুত</li></ul></div>
+    <div class="box danger"><b>❌ অসুবিধা</b><ul><li>ডেটা ও function আলাদা থাকে, তাই ডেটা নিরাপদ নয়</li><li>বড় প্রজেক্টে জটিল হয়ে যায়</li><li>বাস্তব জগতের বস্তুকে সরাসরি মডেল করা কঠিন</li><li>কোড reuse সীমিত</li></ul></div>
+  </div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> Structured পদ্ধতির এই সীমাবদ্ধতা দূর করতেই এসেছে <b>OOP</b>। চলুন দুটোর পার্থক্য দেখি।</div></div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="topic" id="s3" data-num="৩" data-title="Structured vs OOP পার্থক্য">
+<div class="topic-head"><div class="topic-num">৩</div><h2>Structured vs Object Oriented Programming</h2></div>
+<div class="card">
+  <h3>চিন্তার ধরনটাই আলাদা</h3>
+  <div class="grid2">
+    <div class="box warn"><b>🧩 Structured: "কী কী কাজ করতে হবে?"</b><br>প্রোগ্রাম = function-এর সমষ্টি। ডেটা আলাদা পড়ে থাকে, যেকোনো function তাকে বদলাতে পারে।<div class="flow" data-speed="900" style="margin:8px 0 0"><div class="fstep">Data</div><div class="fstep">func1()</div><div class="fstep">func2()</div><div class="fstep">func3()</div></div></div>
+    <div class="box tip"><b>📦 OOP: "কোন কোন বস্তু (object) আছে?"</b><br>প্রোগ্রাম = object-এর সমষ্টি। প্রতিটি object নিজের ডেটা ও কাজ একসাথে রাখে।<div class="flow" data-speed="900" style="margin:8px 0 0"><div class="fstep">Student<small>data+method</small></div><div class="fstep">Teacher<small>data+method</small></div><div class="fstep">Course<small>data+method</small></div></div></div>
+  </div>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>বিষয়</th><th>Structured Programming</th><th>Object Oriented Programming</th></tr>
+    <tr><td>মূল একক</td><td>Function / Procedure</td><td>Object / Class</td></tr>
+    <tr><td>Approach</td><td>Top-Down</td><td>Bottom-Up</td></tr>
+    <tr><td>ফোকাস</td><td>কাজ বা প্রক্রিয়া (Process)</td><td>ডেটা ও বস্তু (Data)</td></tr>
+    <tr><td>ডেটা নিরাপত্তা</td><td>কম, global data সবাই বদলাতে পারে</td><td>বেশি, Encapsulation ও Access Specifier আছে</td></tr>
+    <tr><td>Access Specifier</td><td>নেই</td><td>public, private, protected</td></tr>
+    <tr><td>Code Reuse</td><td>সীমিত (function কল)</td><td>Inheritance দিয়ে ব্যাপক reuse</td></tr>
+    <tr><td>Polymorphism / Overloading</td><td>নেই</td><td>আছে</td></tr>
+    <tr><td>বাস্তব জগৎ মডেলিং</td><td>কঠিন</td><td>সহজ (Car, Student, Account)</td></tr>
+    <tr><td>রক্ষণাবেক্ষণ</td><td>বড় প্রজেক্টে কঠিন</td><td>বড় প্রজেক্টে সহজ</td></tr>
+    <tr><td>উপযুক্ত</td><td>ছোট প্রোগ্রাম, embedded, system code</td><td>বড় সফটওয়্যার, অ্যাপ, গেম</td></tr>
+    <tr><td>উদাহরণ ভাষা</td><td>C, Pascal, FORTRAN</td><td>C++, Java, Python, C#</td></tr>
+  </table></div>
+  <h4>একই সমস্যা, দুই পদ্ধতিতে (আয়তক্ষেত্রের ক্ষেত্রফল)</h4>
+  <div class="grid2">
+    <div class="code" data-title="structured.c"><script type="text/plain">
+// Structured (C)
+float area(float l, float w) {
+    return l * w;
+}
+int main() {
+    float l = 5, w = 3;
+    printf("%.1f", area(l, w));
+}
+</script></div>
+    <div class="code" data-title="oop.cpp"><script type="text/plain">
+// OOP (C++)
+class Rectangle {
+    float l, w;              // data
+public:
+    Rectangle(float a, float b) { l = a; w = b; }
+    float area() { return l * w; }  // method
+};
+int main() {
+    Rectangle r(5, 3);
+    cout << r.area();
+}
+</script></div>
+  </div>
+  <div class="output"><div class="oh">▶ দুটোরই Output</div><pre>15.0   (C)      15   (C++)</pre></div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> যেকোনো পদ্ধতিতেই প্রথম জিনিস হলো ডেটা রাখা। ডেটা রাখার জায়গার নাম <b>Variable</b>।</div></div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="topic" id="s4" data-num="৪" data-title="Variable (ভেরিয়েবল)">
+<div class="topic-head"><div class="topic-num">৪</div><h2>Variable (ভেরিয়েবল)</h2></div>
+<div class="card">
+  <h3>সংজ্ঞা</h3>
+  <div class="def"><b>Variable</b> হলো মেমোরির একটি নামযুক্ত জায়গা (named memory location), যেখানে প্রোগ্রাম চলার সময় ডেটা রাখা হয় এবং যার মান পরিবর্তন করা যায়। প্রতিটি variable-এর থাকে একটি <b>নাম</b>, <b>data type</b>, <b>মান</b> ও <b>memory address</b>।</div>
+  <div class="box analogy"><b>📦 বাস্তব উদাহরণ:</b> variable যেন একটা লেবেল লাগানো বাক্স। বাক্সের গায়ে নাম "age", ভেতরে রাখা 20। পরে 20 ফেলে 25 রাখা যায়, কিন্তু বাক্স (address) একই থাকে।</div>
+  <div class="demo">
+    <div class="demo-title">🎬 Variable অ্যানিমেশন <span class="live">LIVE</span></div>
+    <div style="text-align:center"><div class="var-box"><div class="vn">age</div><div class="vv" id="varVal">20</div><div class="vt">type: int (4 byte)</div><div class="va">address: 0x7ffe10</div></div></div>
+    <div class="btns" style="justify-content:center">
+      <button class="btn" onclick="varDemo(25,'age = 25;')">age = 25;</button>
+      <button class="btn alt" onclick="varDemo(vAge+1,'age = age + 1;')">age = age + 1;</button>
+      <button class="btn wr" onclick="varDemo(vAge*2,'age = age * 2;')">age = age * 2;</button>
+      <button class="btn ghost" onclick="varDemo(20,'int age = 20;')">↺ Reset</button>
+    </div>
+    <div class="log" id="varLog">int age = 20;   // মেমোরিতে 4 byte জায়গা নিয়ে 20 রাখা হলো</div>
+  </div>
+</div>
+<div class="card">
+  <h3>Declaration, Initialization ও Assignment</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>ধাপ</th><th>উদাহরণ</th><th>অর্থ</th></tr>
+    <tr><td>Declaration</td><td><code>int age;</code></td><td>মেমোরিতে জায়গা নেওয়া, মান এখনো garbage</td></tr>
+    <tr><td>Initialization</td><td><code>int age = 20;</code></td><td>ঘোষণার সাথেই প্রথম মান দেওয়া</td></tr>
+    <tr><td>Assignment</td><td><code>age = 25;</code></td><td>পরে নতুন মান বসানো</td></tr>
+    <tr><td>Constant</td><td><code>const float PI = 3.14;</code></td><td>মান আর বদলানো যাবে না</td></tr>
+  </table></div>
+  <h4>নামকরণের নিয়ম (Naming Rules)</h4>
+  <ul>
+    <li>অক্ষর (a-z, A-Z), অংক (0-9) ও underscore ( _ ) ব্যবহার করা যায়।</li>
+    <li>প্রথম অক্ষর অবশ্যই letter বা _ হবে, অংক দিয়ে শুরু করা যাবে না: <code>2num</code> ❌, <code>num2</code> ✅</li>
+    <li>space বা বিশেষ চিহ্ন (@, #, -) চলবে না: <code>my age</code> ❌, <code>my_age</code> ✅</li>
+    <li>keyword (int, return, if…) নাম হিসেবে দেওয়া যাবে না।</li>
+    <li>C <b>case-sensitive</b>: <code>Age</code> আর <code>age</code> দুটি আলাদা variable।</li>
+  </ul>
+  <h4>Scope অনুযায়ী Variable এর ধরন</h4>
+  <div class="tbl-wrap"><table>
+    <tr><th>ধরন</th><th>কোথায় ঘোষণা</th><th>আয়ু (Lifetime)</th><th>ডিফল্ট মান</th></tr>
+    <tr><td>Local</td><td>function/block এর ভেতরে</td><td>block শেষ হলে মুছে যায়</td><td>Garbage</td></tr>
+    <tr><td>Global</td><td>সব function এর বাইরে</td><td>পুরো প্রোগ্রাম জুড়ে</td><td>0</td></tr>
+    <tr><td>Static</td><td><code>static</code> keyword দিয়ে</td><td>পুরো প্রোগ্রাম, মান মনে রাখে</td><td>0</td></tr>
+  </table></div>
+  <div class="code" data-title="variable.c"><script type="text/plain">
+#include <stdio.h>
+int count = 0;                 // Global variable
+
+void visit() {
+    static int times = 0;      // Static: আগের মান মনে রাখে
+    times++;
+    count++;
+    printf("visit #%d\n", times);
+}
+
+int main() {
+    int age;                   // Declaration
+    age = 20;                  // Assignment
+    float cgpa = 3.75;         // Declaration + Initialization
+    char grade = 'A';
+
+    printf("Age: %d, CGPA: %.2f, Grade: %c\n", age, cgpa, grade);
+    visit();
+    visit();
+    printf("count = %d\n", count);
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>Age: 20, CGPA: 3.75, Grade: A
+visit #1
+visit #2
+count = 2</pre></div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> variable-এ মান রাখলাম, এবার সেই মান দিয়ে হিসাব করতে লাগবে <b>Operator</b>।</div></div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="topic" id="s5" data-num="৫" data-title="Operators (অপারেটর)">
+<div class="topic-head"><div class="topic-num">৫</div><h2>Operators (অপারেটর)</h2></div>
+<div class="card">
+  <h3>সংজ্ঞা</h3>
+  <div class="def"><b>Operator</b> হলো এমন বিশেষ চিহ্ন যা এক বা একাধিক মানের (operand) উপর নির্দিষ্ট কাজ (গাণিতিক, তুলনা, যৌক্তিক ইত্যাদি) করে। যেমন <code>a + b</code> এ <b>+</b> হলো operator, আর <b>a, b</b> হলো operand।</div>
+  <p>operand এর সংখ্যা অনুযায়ী: <b>Unary</b> (একটি, যেমন <code>++a</code>, <code>!a</code>), <b>Binary</b> (দুটি, যেমন <code>a+b</code>), <b>Ternary</b> (তিনটি, যেমন <code>a&gt;b ? a : b</code>)।</p>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>ধরন</th><th>Operator</th><th>উদাহরণ (a=17, b=5)</th><th>ফলাফল</th></tr>
+    <tr><td>Arithmetic</td><td>+ - * / %</td><td>a / b, a % b</td><td>3, 2 (int ভাগে দশমিক বাদ)</td></tr>
+    <tr><td>Relational</td><td>== != &gt; &lt; &gt;= &lt;=</td><td>a &gt; b</td><td>1 (true)</td></tr>
+    <tr><td>Logical</td><td>&amp;&amp; || !</td><td>(a&gt;10 &amp;&amp; b&gt;10)</td><td>0 (false)</td></tr>
+    <tr><td>Assignment</td><td>= += -= *= /= %=</td><td>a += 3</td><td>a = 20</td></tr>
+    <tr><td>Increment/Decrement</td><td>++ --</td><td>a++</td><td>a = 18</td></tr>
+    <tr><td>Bitwise</td><td>&amp; | ^ ~ &lt;&lt; &gt;&gt;</td><td>a &amp; b</td><td>1</td></tr>
+    <tr><td>Conditional (Ternary)</td><td>? :</td><td>a&gt;b ? a : b</td><td>17</td></tr>
+    <tr><td>Special</td><td>sizeof, &amp;, *, -&gt;, .</td><td>sizeof(int)</td><td>4</td></tr>
+  </table></div>
+  <div class="demo">
+    <div class="demo-title">🧮 লাইভ Operator ক্যালকুলেটর <span class="live">LIVE</span></div>
+    <div class="btns">a = <input class="inp" id="opA" type="number" value="17"> b = <input class="inp" id="opB" type="number" value="5"></div>
+    <div class="log" id="opBin" style="min-height:0"></div>
+    <div class="tbl-wrap"><table><thead><tr><th>ধরন</th><th>Expression</th><th>C তে ফলাফল</th></tr></thead><tbody id="opBody"></tbody></table></div>
+  </div>
+  <h4>Precedence (কোনটা আগে হিসাব হবে)</h4>
+  <div class="tbl-wrap"><table>
+    <tr><th>অগ্রাধিকার</th><th>Operator</th><th>Associativity</th></tr>
+    <tr><td>১ (সর্বোচ্চ)</td><td>() [] -&gt; . , postfix ++ --</td><td>বাম → ডান</td></tr>
+    <tr><td>২</td><td>prefix ++ -- ! ~ sizeof (type)</td><td>ডান → বাম</td></tr>
+    <tr><td>৩</td><td>* / %</td><td>বাম → ডান</td></tr>
+    <tr><td>৪</td><td>+ -</td><td>বাম → ডান</td></tr>
+    <tr><td>৫</td><td>&lt;&lt; &gt;&gt;, তারপর &lt; &lt;= &gt; &gt;=, তারপর == !=</td><td>বাম → ডান</td></tr>
+    <tr><td>৬</td><td>&amp;, ^, |, তারপর &amp;&amp;, ||</td><td>বাম → ডান</td></tr>
+    <tr><td>৭</td><td>?:</td><td>ডান → বাম</td></tr>
+    <tr><td>৮ (সর্বনিম্ন)</td><td>= += -= ...</td><td>ডান → বাম</td></tr>
+  </table></div>
+  <div class="box tip"><b>💡 মনে রাখার কৌশল:</b> <code>2 + 3 * 4</code> = 14 (আগে গুণ)। সন্দেহ হলে সবসময় <b>( )</b> ব্যবহার করুন: <code>(2 + 3) * 4</code> = 20।</div>
+  <div class="code" data-title="operators.c"><script type="text/plain">
+#include <stdio.h>
+int main() {
+    int a = 17, b = 5;
+    printf("a + b = %d\n", a + b);
+    printf("a / b = %d\n", a / b);       // integer division
+    printf("a %% b = %d\n", a % b);      // ভাগশেষ (%% দিয়ে % প্রিন্ট)
+    printf("a > b  : %d\n", a > b);
+    printf("a == b : %d\n", a == b);
+    printf("AND    : %d\n", (a > 10 && b > 10));
+    printf("OR     : %d\n", (a > 10 || b > 10));
+    printf("a & b  = %d\n", a & b);      // 10001 & 00101 = 00001
+    printf("a | b  = %d\n", a | b);      // 10101
+    printf("a << 1 = %d\n", a << 1);     // বামে shift = ×2
+    int max = (a > b) ? a : b;           // Ternary
+    printf("max = %d\n", max);
+    a += 3;                              // a = a + 3
+    printf("a = %d\n", a);
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>a + b = 22
+a / b = 3
+a % b = 2
+a > b  : 1
+a == b : 0
+AND    : 0
+OR     : 1
+a & b  = 1
+a | b  = 21
+a << 1 = 34
+max = 17
+a = 20</pre></div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> <code>17/5</code> হলো 3, কিন্তু <code>17.0/5</code> হলো 3.4। ফলাফল নির্ভর করে <b>Data Type</b> এর উপর।</div></div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section class="topic" id="s6" data-num="৬" data-title="Data Types (ডেটা টাইপ)">
+<div class="topic-head"><div class="topic-num">৬</div><h2>Data Types (ডেটা টাইপ)</h2></div>
+<div class="card">
+  <h3>সংজ্ঞা</h3>
+  <div class="def"><b>Data Type</b> কম্পাইলারকে বলে দেয় একটি variable <b>কোন ধরনের ডেটা</b> রাখবে, <b>মেমোরিতে কত byte</b> জায়গা নেবে এবং তার উপর <b>কোন কোন operation</b> করা যাবে।</div>
+  <div class="class-tree">
+    <div class="ct" style="background:linear-gradient(135deg,#4f46e5,#6366f1)"><b>Primary / Basic</b>int, char, float, double, void</div>
+    <div class="ct" style="background:linear-gradient(135deg,#0891b2,#06b6d4)"><b>Derived</b>Array, Pointer, Function</div>
+    <div class="ct" style="background:linear-gradient(135deg,#7c3aed,#a855f7)"><b>User-Defined</b>struct, union, enum, typedef</div>
+  </div>
+  <h4>মেমোরি সাইজ (সাধারণ ৬৪-বিট সিস্টেমে)</h4>
+  <div class="dt-row"><b>char</b><div class="dt-track"><div class="dt-fill" style="--w:12.5%"></div></div><span>1 byte</span></div>
+  <div class="dt-row"><b>short</b><div class="dt-track"><div class="dt-fill" style="--w:25%"></div></div><span>2 byte</span></div>
+  <div class="dt-row"><b>int</b><div class="dt-track"><div class="dt-fill" style="--w:50%"></div></div><span>4 byte</span></div>
+  <div class="dt-row"><b>float</b><div class="dt-track"><div class="dt-fill" style="--w:50%"></div></div><span>4 byte</span></div>
+  <div class="dt-row"><b>double</b><div class="dt-track"><div class="dt-fill" style="--w:100%"></div></div><span>8 byte</span></div>
+  <div class="dt-row"><b>long long</b><div class="dt-track"><div class="dt-fill" style="--w:100%"></div></div><span>8 byte</span></div>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Data Type</th><th>Size</th><th>Range / Precision</th><th>Format</th><th>উদাহরণ</th></tr>
+    <tr><td>char</td><td>1 byte</td><td>-128 থেকে 127</td><td>%c</td><td>'A'</td></tr>
+    <tr><td>unsigned char</td><td>1 byte</td><td>0 থেকে 255</td><td>%c</td><td>200</td></tr>
+    <tr><td>short</td><td>2 byte</td><td>-32,768 থেকে 32,767</td><td>%hd</td><td>1200</td></tr>
+    <tr><td>int</td><td>4 byte</td><td>-2,147,483,648 থেকে 2,147,483,647</td><td>%d</td><td>25</td></tr>
+    <tr><td>unsigned int</td><td>4 byte</td><td>0 থেকে 4,294,967,295</td><td>%u</td><td>40000</td></tr>
+    <tr><td>long long</td><td>8 byte</td><td>প্রায় ±9.2 × 10¹⁸</td><td>%lld</td><td>9000000000</td></tr>
+    <tr><td>float</td><td>4 byte</td><td>৬-৭ অংক পর্যন্ত নির্ভুল</td><td>%f</td><td>3.14f</td></tr>
+    <tr><td>double</td><td>8 byte</td><td>১৫-১৬ অংক পর্যন্ত নির্ভুল</td><td>%lf</td><td>3.14159265</td></tr>
+    <tr><td>void</td><td>-</td><td>কোনো মান নেই</td><td>-</td><td>void func()</td></tr>
+  </table></div>
+  <div class="box warn"><b>⚠️ খেয়াল করুন:</b> size কম্পাইলার ও সিস্টেমভেদে বদলাতে পারে (যেমন পুরনো Turbo C তে int 2 byte)। নিশ্চিত হতে <code>sizeof()</code> ব্যবহার করুন।</div>
+  <div class="code" data-title="datatypes.c"><script type="text/plain">
+#include <stdio.h>
+enum Day { SAT, SUN, MON };          // user-defined: SAT=0, SUN=1, MON=2
+typedef unsigned int uint;           // নতুন নাম দেওয়া
+
+int main() {
+    char   c = 'A';
+    int    n = 100;
+    float  f = 3.5f;
+    double d = 3.14159265;
+    uint   u = 40000;
+    enum Day today = MON;
+
+    printf("char  : %zu byte, value %c (ASCII %d)\n", sizeof(c), c, c);
+    printf("int   : %zu byte, value %d\n", sizeof(n), n);
+    printf("float : %zu byte, value %.2f\n", sizeof(f), f);
+    printf("double: %zu byte, value %.8lf\n", sizeof(d), d);
+    printf("uint  : %u, today = %d\n", u, today);
+    printf("17/5 = %d, 17.0/5 = %.1f\n", 17/5, 17.0/5);
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>char  : 1 byte, value A (ASCII 65)
+int   : 4 byte, value 100
+float : 4 byte, value 3.50
+double: 8 byte, value 3.14159265
+uint  : 40000, today = 2
+17/5 = 3, 17.0/5 = 3.4</pre></div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> ৫০ জন ছাত্রের নম্বর রাখতে ৫০টা আলাদা variable? না! একই ধরনের অনেক ডেটা একসাথে রাখার জন্য আছে <b>Array</b>।</div></div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section class="topic" id="s7" data-num="৭" data-title="Array (বিস্তারিত)">
+<div class="topic-head"><div class="topic-num">৭</div><h2>Array (বিস্তারিত)</h2></div>
+<div class="card">
+  <h3>সংজ্ঞা</h3>
+  <div class="def"><b>Array</b> হলো একই data type-এর একাধিক মানের একটি সংগ্রহ, যা মেমোরিতে <b>পাশাপাশি (contiguous)</b> জায়গায় থাকে এবং একটি নাম ও <b>index</b> (0 থেকে শুরু) দিয়ে প্রতিটি উপাদানকে access করা যায়।</div>
+  <div class="box analogy"><b>🚆 বাস্তব উদাহরণ:</b> ট্রেনের বগি। ট্রেনের নাম একটাই (<code>marks</code>), কিন্তু বগি নম্বর ০, ১, ২…। সব বগি পরপর লাগানো, তাই নম্বর জানলেই সরাসরি সেই বগিতে যাওয়া যায়।</div>
+  <ul>
+    <li><b>Syntax:</b> <code>data_type name[size];</code> যেমন <code>int marks[5];</code></li>
+    <li>প্রথম উপাদান <code>marks[0]</code>, শেষ উপাদান <code>marks[size-1]</code></li>
+    <li>size অবশ্যই ধনাত্মক পূর্ণসংখ্যা এবং (সাধারণত) আগে থেকে নির্দিষ্ট।</li>
+  </ul>
+  <div class="demo">
+    <div class="demo-title">🎬 Array মেমোরি অ্যানিমেশন <span class="live">LIVE</span></div>
+    <p style="margin:0;font-size:14px;color:var(--muted)"><code>int arr[5]</code>: প্রতিটি int 4 byte, base address 1000 (উপরে মান, মাঝে index, নিচে address)</p>
+    <div class="cells" id="arrCells"></div>
+    <div class="btns">
+      <button class="btn" onclick="arrTraverse()">▶ for loop দিয়ে Traverse + Sum</button>
+      <button class="btn alt" onclick="arrMax()">🏆 সর্বোচ্চ খুঁজি</button>
+    </div>
+    <div class="btns">index <input class="inp" id="arrIdx" type="number" value="2"> মান <input class="inp" id="arrVal" type="number" value="99">
+      <button class="btn ok" onclick="arrAccess()">arr[i] পড়ো</button>
+      <button class="btn wr" onclick="arrUpdate()">arr[i] = মান</button>
+      <button class="btn ghost" onclick="arrReset()">↺ Reset</button>
+    </div>
+    <div class="log" id="arrLog">একটি বাটন চাপুন…</div>
+  </div>
+</div>
+<div class="card">
+  <h3>Declaration ও Initialization এর বিভিন্ন উপায়</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>লেখার ধরন</th><th>ফলাফল</th></tr>
+    <tr><td><code>int a[5] = {1, 2, 3, 4, 5};</code></td><td>সব মান দেওয়া</td></tr>
+    <tr><td><code>int a[5] = {1, 2};</code></td><td>{1, 2, 0, 0, 0}: বাকিগুলো 0</td></tr>
+    <tr><td><code>int a[] = {4, 8, 15};</code></td><td>size নিজে থেকেই 3</td></tr>
+    <tr><td><code>int a[5] = {0};</code></td><td>সব 0</td></tr>
+    <tr><td><code>int a[5];</code> (local)</td><td>সব garbage value</td></tr>
+  </table></div>
+  <h4>Address হিসাবের সূত্র</h4>
+  <div class="def"><b>1D:</b> address(arr[i]) = Base Address + i × size_of_element<br>উদাহরণ: base = 1000, int (4 byte) হলে arr[3] এর address = 1000 + 3×4 = <b>1012</b><br><b>2D (Row-major):</b> address(arr[i][j]) = Base + (i × মোট_কলাম + j) × size</div>
+  <h4>Array এর প্রকারভেদ</h4>
+  <div class="tbl-wrap"><table>
+    <tr><th>ধরন</th><th>Syntax</th><th>বাস্তব উদাহরণ</th></tr>
+    <tr><td>One-Dimensional (1D)</td><td><code>int a[5];</code></td><td>৫ জন ছাত্রের নম্বর</td></tr>
+    <tr><td>Two-Dimensional (2D)</td><td><code>int m[3][4];</code></td><td>Matrix, ক্লাস রুটিন, Excel শিট</td></tr>
+    <tr><td>Multi-Dimensional</td><td><code>int x[2][3][4];</code></td><td>3D গেম ম্যাপ, বিল্ডিং-তলা-রুম</td></tr>
+  </table></div>
+  <div class="code" data-title="array1d.c"><script type="text/plain">
+#include <stdio.h>
+int main() {
+    int marks[5] = {78, 85, 62, 90, 71};
+    int sum = 0, max = marks[0];
+
+    for (int i = 0; i < 5; i++) {       // Traversal
+        sum += marks[i];
+        if (marks[i] > max)
+            max = marks[i];
+    }
+    printf("Total   = %d\n", sum);
+    printf("Average = %.2f\n", sum / 5.0);
+    printf("Highest = %d\n", max);
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>Total   = 386
+Average = 77.20
+Highest = 90</pre></div>
+  <h4>2D Array (Matrix)</h4>
+  <div class="grid2">
+    <div class="code" data-title="array2d.c"><script type="text/plain">
+int mat[2][3] = { {1, 2, 3},
+                  {4, 5, 6} };
+for (int i = 0; i < 2; i++) {        // row
+    for (int j = 0; j < 3; j++)      // column
+        printf("%d ", mat[i][j]);
+    printf("\n");
+}
+</script></div>
+    <div>
+      <div class="output" style="margin:12px 0 8px"><div class="oh">▶ Output</div><pre>1 2 3
+4 5 6</pre></div>
+      <p style="font-size:14px;margin:4px 0">মেমোরিতে row-major ক্রমে পাশাপাশি থাকে:</p>
+      <div class="cells" style="justify-content:flex-start"><div class="cell" style="width:44px"><div class="cv">1</div><div class="ci">[0][0]</div></div><div class="cell" style="width:44px"><div class="cv">2</div><div class="ci">[0][1]</div></div><div class="cell" style="width:44px"><div class="cv">3</div><div class="ci">[0][2]</div></div><div class="cell" style="width:44px;border-color:var(--acc)"><div class="cv">4</div><div class="ci">[1][0]</div></div><div class="cell" style="width:44px;border-color:var(--acc)"><div class="cv">5</div><div class="ci">[1][1]</div></div><div class="cell" style="width:44px;border-color:var(--acc)"><div class="cv">6</div><div class="ci">[1][2]</div></div></div>
+    </div>
+  </div>
+  <h4>Function এ Array পাঠানো</h4>
+  <div class="code" data-title="pass_array.c"><script type="text/plain">
+void printArray(int arr[], int n) {   // আসলে pointer হিসেবে যায়
+    for (int i = 0; i < n; i++)
+        printf("%d ", arr[i]);
+}
+// কল: printArray(marks, 5);
+</script></div>
+  <div class="grid2">
+    <div class="box tip"><b>✅ সুবিধা</b><ul><li>একটি নামে অনেক ডেটা</li><li>index দিয়ে সরাসরি দ্রুত access, O(1)</li><li>loop দিয়ে sorting/searching সহজ</li></ul></div>
+    <div class="box danger"><b>❌ সীমাবদ্ধতা</b><ul><li>size আগে ঠিক করতে হয়, পরে বাড়ানো যায় না</li><li>শুধু একই type রাখা যায়</li><li>মাঝে insert/delete করা ব্যয়বহুল</li><li>Bound check নেই, <code>arr[10]</code> লিখলে error দেয় না, বরং undefined behaviour হয়</li></ul></div>
+  </div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> লক্ষ করুন, array-এর প্রতিটি ঘরের একটা <b>address</b> আছে। এই address নিজেই যদি কোনো variable-এ রাখি? সেটাই <b>Pointer</b>।</div></div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section class="topic" id="s8" data-num="৮" data-title="Pointer (বিস্তারিত)">
+<div class="topic-head"><div class="topic-num">৮</div><h2>Pointer (বিস্তারিত)</h2></div>
+<div class="card">
+  <h3>সংজ্ঞা</h3>
+  <div class="def"><b>Pointer</b> হলো এমন একটি variable যা অন্য একটি variable-এর <b>মেমোরি address</b> সংরক্ষণ করে। অর্থাৎ pointer মান রাখে না, মান কোথায় আছে সেই "ঠিকানা" রাখে।</div>
+  <div class="box analogy"><b>🏠 বাস্তব উদাহরণ:</b> আপনার বন্ধুর বাড়ি (<code>x</code>) এর ভেতরে টাকা (মান = 10)। আপনার পকেটে একটা কাগজে বাড়ির ঠিকানা লেখা (<code>p = &amp;x</code>)। কাগজের ঠিকানা ধরে গিয়ে টাকা বদলে দিলে (<code>*p = 50</code>) বাড়ির টাকাই বদলে যায়।</div>
+  <div class="tbl-wrap"><table>
+    <tr><th>চিহ্ন</th><th>নাম</th><th>কাজ</th><th>উদাহরণ</th></tr>
+    <tr><td><code>&amp;</code></td><td>Address-of operator</td><td>variable এর address দেয়</td><td><code>&amp;x</code> → 2048</td></tr>
+    <tr><td><code>*</code> (ঘোষণায়)</td><td>Pointer declaration</td><td>pointer variable বানায়</td><td><code>int *p;</code></td></tr>
+    <tr><td><code>*</code> (ব্যবহারে)</td><td>Dereference / Indirection</td><td>address এ রাখা মান দেয়</td><td><code>*p</code> → 10</td></tr>
+  </table></div>
+  <div class="demo">
+    <div class="demo-title">🎬 Pointer অ্যানিমেশন <span class="live">LIVE</span></div>
+    <div class="ptr-wrap">
+      <div class="mem p" id="ptrPBox"><div class="mn">int *p</div><div class="mv" id="ptrP">2048</div><div class="ma">address: 4096</div></div>
+      <div class="parrow" id="ptrArrow"></div>
+      <div class="mem" id="ptrXBox"><div class="mn">int x</div><div class="mv" id="ptrX">10</div><div class="ma">address: 2048</div></div>
+    </div>
+    <div class="btns" style="justify-content:center">
+      <button class="btn" onclick="ptrDo('assign')">p = &amp;x;</button>
+      <button class="btn ok" onclick="ptrDo('set50')">*p = 50;</button>
+      <button class="btn alt" onclick="ptrDo('add5')">*p = *p + 5;</button>
+      <button class="btn wr" onclick="ptrDo('null')">p = NULL;</button>
+      <button class="btn ghost" onclick="ptrDo('reset')">↺ Reset</button>
+    </div>
+    <div class="log" id="ptrLog"></div>
+  </div>
+</div>
+<div class="card">
+  <h3>Pointer এর ব্যবহার ও কোড</h3>
+  <div class="code" data-title="pointer.c"><script type="text/plain">
+#include <stdio.h>
+int main() {
+    int x = 10;
+    int *p = &x;              // p তে x এর address
+
+    printf("x      = %d\n", x);
+    printf("&x     = %p\n", (void*)&x);
+    printf("p      = %p\n", (void*)p);   // &x আর p একই
+    printf("*p     = %d\n", *p);         // dereference
+
+    *p = 50;                  // pointer দিয়ে x বদলালাম
+    printf("x now  = %d\n", x);
+
+    int **pp = &p;            // Pointer to Pointer
+    printf("**pp   = %d\n", **pp);
+
+    int arr[3] = {10, 20, 30};
+    int *q = arr;             // arr = &arr[0]
+    printf("%d %d %d\n", *q, *(q + 1), *(q + 2));
+    q++;                      // 4 byte সামনে গেল (পরের int)
+    printf("after q++ : %d\n", *q);
+    printf("sizeof(p) = %zu\n", sizeof(p));
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output (address প্রতিবার ভিন্ন হবে)</div><pre>x      = 10
+&x     = 0x7ffd5e8c1a4c
+p      = 0x7ffd5e8c1a4c
+*p     = 10
+x now  = 50
+**pp   = 50
+10 20 30
+after q++ : 20
+sizeof(p) = 8</pre></div>
+  <h4>Pointer Arithmetic</h4>
+  <p><code>p + 1</code> মানে address + 1 নয়, বরং <b>address + sizeof(type)</b>। int pointer হলে +4, char pointer হলে +1, double pointer হলে +8।</p>
+  <div class="cells"><div class="cell"><div class="cv">10</div><div class="ci">q</div><div class="ca">1000</div></div><div class="cell hi"><div class="cv">20</div><div class="ci">q+1</div><div class="ca">1004</div></div><div class="cell"><div class="cv">30</div><div class="ci">q+2</div><div class="ca">1008</div></div></div>
+  <h4>বিভিন্ন ধরনের Pointer</h4>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>ধরন</th><th>সংজ্ঞা</th><th>উদাহরণ</th></tr>
+    <tr><td>NULL Pointer</td><td>কোনো কিছুকেই নির্দেশ করে না</td><td><code>int *p = NULL;</code></td></tr>
+    <tr><td>Void (Generic) Pointer</td><td>যেকোনো type এর address রাখতে পারে, ব্যবহারের আগে cast লাগে</td><td><code>void *v = &amp;x; *(int*)v</code></td></tr>
+    <tr><td>Wild Pointer</td><td>initialize না করা pointer, যা এলোমেলো জায়গা নির্দেশ করে</td><td><code>int *p;</code> ⚠️</td></tr>
+    <tr><td>Dangling Pointer</td><td>যে মেমোরি free হয়ে গেছে, তাকে নির্দেশ করে</td><td><code>free(p);</code> এর পর p ব্যবহার ⚠️</td></tr>
+    <tr><td>Pointer to Pointer</td><td>pointer এর address রাখে</td><td><code>int **pp = &amp;p;</code></td></tr>
+    <tr><td>Function Pointer</td><td>function এর address রাখে</td><td><code>int (*f)(int,int) = add;</code></td></tr>
+  </table></div>
+  <div class="box tip"><b>✅ কেন Pointer দরকার?</b> Dynamic memory (malloc/calloc), function থেকে একাধিক মান পরিবর্তন (call by reference), array ও string দক্ষভাবে চালানো, linked list/tree এর মতো data structure, hardware access।</div>
+  <div class="box danger"><b>⚠️ সাবধানতা:</b> সবসময় pointer initialize করুন (না হলে <code>NULL</code>), <code>free()</code> এর পর <code>p = NULL</code> করুন, NULL pointer dereference করবেন না (Segmentation fault)।</div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> array-এর নাম নিজেই প্রথম উপাদানের address, আবার pointer-ও address রাখে। তাহলে দুটো কি এক জিনিস? না! পার্থক্যগুলো দেখি।</div></div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section class="topic" id="s9" data-num="৯" data-title="Array vs Pointer পার্থক্য">
+<div class="topic-head"><div class="topic-num">৯</div><h2>Array vs Pointer পার্থক্য</h2></div>
+<div class="card">
+  <div class="def"><b>মূল কথা:</b> Array হলো একটি <b>নির্দিষ্ট মেমোরি ব্লক</b> (যার নাম একটি constant address)। Pointer হলো একটি <b>আলাদা variable</b>, যার মধ্যে যেকোনো address রাখা ও বদলানো যায়। <code>arr[i]</code> আর <code>*(arr + i)</code> একই জিনিস।</div>
+  <div class="grid2">
+    <div style="text-align:center"><b>Array: নিজেই ডেটা ধারণ করে</b><div class="cells"><div class="cell"><div class="cv">1</div><div class="ci">arr[0]</div></div><div class="cell"><div class="cv">2</div><div class="ci">arr[1]</div></div><div class="cell"><div class="cv">3</div><div class="ci">arr[2]</div></div></div><small>sizeof(arr) = 12 byte</small></div>
+    <div style="text-align:center"><b>Pointer: শুধু address ধারণ করে</b><div class="ptr-wrap" style="margin:10px 0"><div class="mem p" style="min-width:90px"><div class="mn">p</div><div class="mv" style="font-size:18px">1000</div></div><div class="parrow" style="width:50px"></div><div class="cell"><div class="cv">1</div><div class="ci">1000</div></div></div><small>sizeof(p) = 8 byte</small></div>
+  </div>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>বিষয়</th><th>Array</th><th>Pointer</th></tr>
+    <tr><td>সংজ্ঞা</td><td>একই type এর উপাদানের সংগ্রহ</td><td>address রাখার variable</td></tr>
+    <tr><td>ডেটা রাখে</td><td>নিজেই মানগুলো রাখে</td><td>অন্যের address রাখে</td></tr>
+    <tr><td>Syntax</td><td><code>int arr[5];</code></td><td><code>int *p;</code></td></tr>
+    <tr><td>sizeof</td><td>পুরো array এর size (5×4 = 20)</td><td>শুধু pointer এর size (৬৪-বিটে 8)</td></tr>
+    <tr><td>Reassign</td><td><code>arr = arr2;</code> ❌ সম্ভব নয়</td><td><code>p = &amp;y;</code> ✅ সম্ভব</td></tr>
+    <tr><td>Increment</td><td><code>arr++</code> ❌ error</td><td><code>p++</code> ✅ চলে</td></tr>
+    <tr><td>মেমোরি বরাদ্দ</td><td>Compile time (static), stack এ</td><td>malloc/calloc দিয়ে runtime এ heap এ</td></tr>
+    <tr><td>Initialization</td><td>ঘোষণার সময়েই <code>{1,2,3}</code></td><td>যেকোনো সময় address দেওয়া যায়</td></tr>
+    <tr><td>&amp; operator</td><td><code>&amp;arr</code> পুরো array এর address (type ভিন্ন)</td><td><code>&amp;p</code> pointer variable এর নিজের address</td></tr>
+    <tr><td>Function parameter</td><td>পাঠালে pointer এ পরিণত হয় (decay)</td><td>pointer হিসেবেই যায়</td></tr>
+  </table></div>
+  <div class="code" data-title="array_vs_pointer.c"><script type="text/plain">
+#include <stdio.h>
+int main() {
+    int arr[5] = {1, 2, 3, 4, 5};
+    int *p = arr;                         // p = &arr[0]
+
+    printf("sizeof(arr) = %zu\n", sizeof(arr));
+    printf("sizeof(p)   = %zu\n", sizeof(p));
+    printf("arr[2] = %d, *(arr+2) = %d, p[2] = %d\n", arr[2], *(arr + 2), p[2]);
+
+    p++;                                  // ✅ ঠিক আছে
+    // arr++;                             // ❌ error: lvalue required
+    printf("*p after p++ = %d\n", *p);
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>sizeof(arr) = 20
+sizeof(p)   = 8
+arr[2] = 3, *(arr+2) = 3, p[2] = 3
+*p after p++ = 2</pre></div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> <b>char</b> এর array দিয়েই নাম, ঠিকানা, বাক্য রাখা হয়, যাকে বলে <b>String</b>।</div></div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section class="topic" id="s10" data-num="১০" data-title="String ও String Functions">
+<div class="topic-head"><div class="topic-num">১০</div><h2>String ও String Functions</h2></div>
+<div class="card">
+  <h3>সংজ্ঞা</h3>
+  <div class="def">C তে <b>String</b> হলো <b>character-এর একটি array</b>, যার শেষে একটি বিশেষ <b>null character <code>'\0'</code></b> থাকে। এই <code>'\0'</code> দেখেই বোঝা যায় string কোথায় শেষ হয়েছে।</div>
+  <p><code>char name[] = "Hello";</code> লিখলে মেমোরিতে ৬টি ঘর লাগে: H, e, l, l, o এবং <code>\0</code>। তাই size সবসময় অক্ষরসংখ্যা + ১।</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>ঘোষণার উপায়</th><th>ব্যাখ্যা</th></tr>
+    <tr><td><code>char s[6] = "Hello";</code></td><td>নির্দিষ্ট size সহ</td></tr>
+    <tr><td><code>char s[] = "Hello";</code></td><td>size নিজে থেকেই 6</td></tr>
+    <tr><td><code>char s[] = {'H','i','\0'};</code></td><td>একটি একটি করে character</td></tr>
+    <tr><td><code>char *s = "Hello";</code></td><td>string literal এর pointer (পরিবর্তন করা যাবে না)</td></tr>
+  </table></div>
+  <div class="demo">
+    <div class="demo-title">🎬 String Function প্লেগ্রাউন্ড <span class="live">LIVE</span></div>
+    <div class="btns">s1 = <input class="inp w" id="sIn1" value="Hello" maxlength="12"> s2 = <input class="inp w" id="sIn2" value="World" maxlength="12"> <button class="btn ghost" onclick="strReset()">↺ সেট করুন</button></div>
+    <div style="font:600 13px 'JetBrains Mono',monospace;color:var(--muted)">char s1[ ] (মেমোরিতে):</div>
+    <div class="cells str" id="strCells"></div>
+    <div class="btns">
+      <button class="btn" onclick="strLen()">strlen(s1)</button>
+      <button class="btn alt" onclick="strCpy()">strcpy(s1, s2)</button>
+      <button class="btn ok" onclick="strCat()">strcat(s1, s2)</button>
+      <button class="btn wr" onclick="strCmp()">strcmp(s1, s2)</button>
+      <button class="btn" style="background:#db2777" onclick="strRev()">strrev(s1)</button>
+      <button class="btn" style="background:#7c3aed" onclick="strUpr()">strupr(s1)</button>
+    </div>
+    <div class="log" id="strLog">একটি function বাটন চাপুন…</div>
+  </div>
+</div>
+<div class="card">
+  <h3>&lt;string.h&gt; এর প্রধান Function সমূহ</h3>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Function</th><th>কাজ</th><th>উদাহরণ</th><th>ফলাফল</th></tr>
+    <tr><td>strlen(s)</td><td>দৈর্ঘ্য দেয় ('\0' বাদে)</td><td>strlen("Hello")</td><td>5</td></tr>
+    <tr><td>strcpy(d, s)</td><td>s কে d তে কপি করে</td><td>strcpy(d, "Hi")</td><td>d = "Hi"</td></tr>
+    <tr><td>strncpy(d, s, n)</td><td>প্রথম n টি অক্ষর কপি (নিজে '\0' দিতে হতে পারে)</td><td>strncpy(d, "Hello", 3)</td><td>"Hel"</td></tr>
+    <tr><td>strcat(d, s)</td><td>d এর শেষে s জোড়া লাগায়</td><td>strcat("Hi ", "Bd")</td><td>"Hi Bd"</td></tr>
+    <tr><td>strncat(d, s, n)</td><td>s এর প্রথম n অক্ষর জোড়া লাগায়</td><td>strncat(d, "World", 2)</td><td>d + "Wo"</td></tr>
+    <tr><td>strcmp(a, b)</td><td>তুলনা: সমান হলে 0, a আগে হলে &lt;0, পরে হলে &gt;0</td><td>strcmp("abc","abd")</td><td>&lt; 0</td></tr>
+    <tr><td>strncmp(a, b, n)</td><td>প্রথম n অক্ষর তুলনা</td><td>strncmp("apple","apply",4)</td><td>0</td></tr>
+    <tr><td>strchr(s, c)</td><td>c এর প্রথম অবস্থানের pointer</td><td>strchr("banana",'n')</td><td>"nana"</td></tr>
+    <tr><td>strrchr(s, c)</td><td>c এর শেষ অবস্থানের pointer</td><td>strrchr("banana",'a')</td><td>"a"</td></tr>
+    <tr><td>strstr(s, sub)</td><td>sub string খোঁজে</td><td>strstr("I love C","love")</td><td>"love C"</td></tr>
+    <tr><td>strrev(s)*</td><td>উল্টো করে</td><td>strrev("abc")</td><td>"cba"</td></tr>
+    <tr><td>strupr(s)* / strlwr(s)*</td><td>বড়/ছোট হাতের অক্ষরে রূপান্তর</td><td>strupr("bd")</td><td>"BD"</td></tr>
+  </table></div>
+  <div class="box warn"><b>⚠️ * চিহ্নিত</b> function গুলো (strrev, strupr, strlwr) standard C নয়। Turbo C/MSVC তে চলে, কিন্তু GCC তে নেই। পরীক্ষায় লিখতে পারেন, তবে বাস্তবে নিজে loop লিখে বা <code>toupper()</code> দিয়ে করা উচিত।</div>
+  <div class="code" data-title="string.c"><script type="text/plain">
+#include <stdio.h>
+#include <string.h>
+
+int myStrlen(char s[]) {            // strlen নিজে বানানো
+    int i = 0;
+    while (s[i] != '\0') i++;
+    return i;
+}
+
+int main() {
+    char s1[30] = "Hello";
+    char s2[]   = "World";
+    char s3[30];
+
+    printf("strlen(s1) = %zu\n", strlen(s1));
+    printf("myStrlen   = %d\n", myStrlen(s1));
+
+    strcpy(s3, s1);                 // s3 = "Hello"
+    printf("s3 = %s\n", s3);
+
+    strcat(s1, " ");
+    strcat(s1, s2);                 // s1 = "Hello World"
+    printf("s1 = %s\n", s1);
+
+    int r = strcmp("apple", "banana");
+    if (r < 0)       printf("apple comes first\n");
+    else if (r == 0) printf("same\n");
+    else             printf("banana comes first\n");
+
+    printf("strchr : %s\n", strchr("banana", 'n'));
+    printf("strstr : %s\n", strstr("I love C programming", "C"));
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>strlen(s1) = 5
+myStrlen   = 5
+s3 = Hello
+s1 = Hello World
+apple comes first
+strchr : nana
+strstr : C programming</pre></div>
+  <h4>String Input নেওয়া</h4>
+  <div class="tbl-wrap"><table>
+    <tr><th>পদ্ধতি</th><th>বৈশিষ্ট্য</th></tr>
+    <tr><td><code>scanf("%s", name);</code></td><td>space পেলেই থেমে যায় ("Rahim Uddin" থেকে শুধু "Rahim")। &amp; লাগে না।</td></tr>
+    <tr><td><code>fgets(name, sizeof(name), stdin);</code></td><td>✅ space সহ পুরো লাইন নেয়, নিরাপদ (শেষে '\n' থাকতে পারে)</td></tr>
+    <tr><td><code>gets(name);</code></td><td>❌ বিপজ্জনক (buffer overflow), C11 থেকে বাতিল</td></tr>
+  </table></div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> একজন ছাত্রের নাম (string), রোল (int), CGPA (float): ভিন্ন ভিন্ন type এক সাথে রাখব কীভাবে? Array শুধু একই type রাখে। সমাধান: <b>Structure</b> ও <b>Union</b>।</div></div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section class="topic" id="s11" data-num="১১" data-title="Structure ও Union">
+<div class="topic-head"><div class="topic-num">১১</div><h2>Structure ও Union (বিস্তারিত)</h2></div>
+<div class="card">
+  <h3>Structure কী?</h3>
+  <div class="def"><b>Structure (struct)</b> হলো একটি user-defined data type, যা <b>ভিন্ন ভিন্ন data type</b>-এর একাধিক variable (member) কে একটি নামে একত্র করে। প্রতিটি member এর <b>আলাদা মেমোরি</b> থাকে।</div>
+  <div class="box analogy"><b>🪪 বাস্তব উদাহরণ:</b> ছাত্রের ID কার্ড। এক কার্ডে নাম, রোল, CGPA, রক্তের গ্রুপ সবই আছে, প্রতিটির জন্য আলাদা জায়গা। কার্ডটা হলো <code>struct Student</code>, আর প্রতিটি ঘর একেকটা <b>member</b>।</div>
+  <div class="code" data-title="struct_basic.c"><script type="text/plain">
+#include <stdio.h>
+#include <string.h>
+
+struct Student {            // structure template (নকশা)
+    int   roll;
+    char  name[30];
+    float cgpa;
+};                          // শেষে ; অবশ্যই
+
+int main() {
+    struct Student s1 = {101, "Rahim", 3.75};   // initialization
+    struct Student s2;
+    s2.roll = 102;                              // dot (.) দিয়ে access
+    strcpy(s2.name, "Karim");                   // string এ = চলে না
+    s2.cgpa = 3.50;
+
+    printf("%d  %s  %.2f\n", s1.roll, s1.name, s1.cgpa);
+    printf("%d  %s  %.2f\n", s2.roll, s2.name, s2.cgpa);
+
+    struct Student *ptr = &s1;                  // structure pointer
+    printf("Using pointer: %s, %.2f\n", ptr->name, ptr->cgpa);  // arrow (->)
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>101  Rahim  3.75
+102  Karim  3.50
+Using pointer: Rahim, 3.75</pre></div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Access পদ্ধতি</th><th>কখন</th><th>উদাহরণ</th></tr>
+    <tr><td>Dot ( . )</td><td>সাধারণ structure variable</td><td><code>s1.name</code></td></tr>
+    <tr><td>Arrow ( -&gt; )</td><td>structure pointer</td><td><code>ptr-&gt;name</code> (= <code>(*ptr).name</code>)</td></tr>
+  </table></div>
+  <h4>typedef, Array of Structure ও Nested Structure</h4>
+  <div class="code" data-title="struct_advanced.c"><script type="text/plain">
+#include <stdio.h>
+
+typedef struct {                 // typedef: বারবার struct লিখতে হবে না
+    int d, m, y;
+} Date;
+
+typedef struct {
+    char name[20];
+    int  marks;
+    Date dob;                    // Nested structure
+} Student;
+
+int main() {
+    Student cls[3] = {           // Array of structure
+        {"Rahim", 80, {12, 5, 2004}},
+        {"Karim", 92, {3, 8, 2003}},
+        {"Salma", 88, {25, 1, 2004}}
+    };
+    int top = 0;
+    for (int i = 1; i < 3; i++)
+        if (cls[i].marks > cls[top].marks) top = i;
+
+    printf("Topper: %s (%d)\n", cls[top].name, cls[top].marks);
+    printf("Born  : %d/%d/%d\n", cls[top].dob.d, cls[top].dob.m, cls[top].dob.y);
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>Topper: Karim (92)
+Born  : 3/8/2003</pre></div>
+</div>
+<div class="card">
+  <h3>Union কী?</h3>
+  <div class="def"><b>Union</b> দেখতে structure এর মতোই একটি user-defined data type, কিন্তু এর <b>সব member একই মেমোরি জায়গা শেয়ার করে</b>। তাই union এর size = <b>সবচেয়ে বড় member এর size</b>, এবং <b>একবারে মাত্র একটি member</b> এর মান সঠিক থাকে।</div>
+  <div class="box analogy"><b>🗄️ বাস্তব উদাহরণ:</b> একটাই লকার, তিনজন ব্যবহারকারী। একজন জিনিস রাখলে আগের জনের জিনিস সরে যায়। মেমোরি বাঁচে, কিন্তু একসাথে সবার জিনিস রাখা যায় না। ব্যবহার: embedded system, network packet, sensor data, যেখানে একসময়ে একটাই টাইপের ডেটা আসে।</div>
+  <h4>মেমোরি লেআউট তুলনা</h4>
+  <p style="margin:4px 0"><code>struct S { int i; char c; float f; };</code> → <b>sizeof = 12</b> (4 + 1 + 3 padding + 4)</p>
+  <div class="layout"><div class="seg" style="flex:4;background:#4f46e5">int i<br>4B</div><div class="seg" style="flex:1.4;background:#db2777">c<br>1B</div><div class="seg pad" style="flex:3">padding<br>3B</div><div class="seg" style="flex:4;background:#0891b2">float f<br>4B</div></div>
+  <p style="margin:12px 0 4px"><code>union U { int i; char c; float f; };</code> → <b>sizeof = 4</b> (সবাই byte 0 থেকে শুরু, একই জায়গায়)</p>
+  <div class="ulayout">
+    <div class="ubar" id="ub-i" style="top:6px;width:100%;background:#4f46e5">int i (4B)</div>
+    <div class="ubar" id="ub-c" style="top:44px;width:25%;min-width:90px;background:#db2777">char c (1B)</div>
+    <div class="ubar" id="ub-f" style="top:82px;width:100%;background:#0891b2">float f (4B)</div>
+  </div>
+  <div class="demo">
+    <div class="demo-title">🎬 Union শেয়ার্ড মেমোরি অ্যানিমেশন <span class="live">LIVE</span></div>
+    <p style="margin:0;font-size:14px">নিচের ৪টি byte-ই union এর পুরো মেমোরি। যেকোনো member লিখলে বাকিদের মানও বদলে যায়!</p>
+    <div class="bytes" id="uBytes"></div>
+    <div class="btns" style="justify-content:center">
+      <button class="btn" onclick="unionSet('i')">d.i = 65;</button>
+      <button class="btn" style="background:#db2777" onclick="unionSet('c')">d.c = 'B';</button>
+      <button class="btn alt" onclick="unionSet('f')">d.f = 3.5;</button>
+    </div>
+    <div class="log" id="uLog"></div>
+  </div>
+  <div class="code" data-title="union.c"><script type="text/plain">
+#include <stdio.h>
+union Data {
+    int   i;
+    float f;
+    char  c;
+};
+struct SData {
+    int   i;
+    float f;
+    char  c;
+};
+int main() {
+    union Data d;
+    printf("sizeof(union)  = %zu\n", sizeof(union Data));
+    printf("sizeof(struct) = %zu\n", sizeof(struct SData));
+
+    d.i = 65;
+    printf("d.i = %d, d.c = %c\n", d.i, d.c);   // একই byte, তাই c = 'A'
+
+    d.f = 3.5;                                  // i এর মান নষ্ট হলো
+    printf("d.f = %.1f\n", d.f);
+    printf("d.i = %d  (garbage!)\n", d.i);
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output (little-endian সিস্টেমে)</div><pre>sizeof(union)  = 4
+sizeof(struct) = 12
+d.i = 65, d.c = A
+d.f = 3.5
+d.i = 1080033280  (garbage!)</pre></div>
+  <h4>Structure vs Union পার্থক্য</h4>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>বিষয়</th><th>Structure</th><th>Union</th></tr>
+    <tr><td>Keyword</td><td><code>struct</code></td><td><code>union</code></td></tr>
+    <tr><td>মেমোরি</td><td>প্রতিটি member এর আলাদা জায়গা</td><td>সব member একই জায়গা শেয়ার করে</td></tr>
+    <tr><td>Size</td><td>সব member এর যোগফল (+ padding)</td><td>সবচেয়ে বড় member এর size (+ alignment)</td></tr>
+    <tr><td>একসাথে মান</td><td>সব member এর মান একসাথে রাখা যায়</td><td>একবারে একটিই member সঠিক থাকে</td></tr>
+    <tr><td>এক member বদলালে</td><td>অন্যগুলোর উপর প্রভাব নেই</td><td>অন্য সব member এর মান বদলে যায়</td></tr>
+    <tr><td>Initialization</td><td>সব member একসাথে initialize করা যায়</td><td>সাধারণত শুধু প্রথম member (বা designated)</td></tr>
+    <tr><td>মেমোরি দক্ষতা</td><td>বেশি মেমোরি লাগে</td><td>মেমোরি সাশ্রয়ী</td></tr>
+    <tr><td>ব্যবহার</td><td>Student record, Employee info</td><td>Embedded system, packet parsing, variant data</td></tr>
+  </table></div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> এখন পর্যন্ত array বা struct এর size আগে থেকেই ঠিক করতে হয়েছে। কিন্তু কতজন ছাত্র ভর্তি হবে তা যদি প্রোগ্রাম চলার সময় জানা যায়? তখন লাগে <b>Dynamic Memory: malloc() ও calloc()</b>।</div></div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section class="topic" id="s12" data-num="১২" data-title="malloc() ও calloc()">
+<div class="topic-head"><div class="topic-num">১২</div><h2>malloc() ও calloc(): Dynamic Memory Allocation</h2></div>
+<div class="card">
+  <h3>Dynamic Memory Allocation কী?</h3>
+  <div class="def">প্রোগ্রাম <b>চলার সময় (runtime)</b> প্রয়োজন অনুযায়ী <b>Heap</b> মেমোরি থেকে জায়গা নেওয়া এবং কাজ শেষে ফেরত দেওয়াকে <b>Dynamic Memory Allocation</b> বলে। এর জন্য <code>&lt;stdlib.h&gt;</code> এর চারটি function: <b>malloc(), calloc(), realloc(), free()</b>।</div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Function</th><th>পূর্ণরূপ</th><th>Syntax</th><th>কাজ</th></tr>
+    <tr><td>malloc()</td><td>Memory Allocation</td><td><code>ptr = (int*) malloc(n * sizeof(int));</code></td><td>এক ব্লক মেমোরি দেয়, ভেতরে <b>garbage</b></td></tr>
+    <tr><td>calloc()</td><td>Contiguous Allocation</td><td><code>ptr = (int*) calloc(n, sizeof(int));</code></td><td>n টি ব্লক দেয়, সব <b>0</b> দিয়ে পূর্ণ</td></tr>
+    <tr><td>realloc()</td><td>Re-allocation</td><td><code>ptr = realloc(ptr, new_size);</code></td><td>আগের মেমোরির size বাড়ায়/কমায়</td></tr>
+    <tr><td>free()</td><td>-</td><td><code>free(ptr);</code></td><td>মেমোরি ফেরত দেয়</td></tr>
+  </table></div>
+  <div class="box tip"><b>💡</b> জায়গা না পেলে malloc/calloc দুটোই <code>NULL</code> রিটার্ন করে, তাই সবসময় চেক করুন। C তে <code>(int*)</code> cast বাধ্যতামূলক নয়, C++ এ বাধ্যতামূলক।</div>
+</div>
+<div class="card">
+  <h3>🏨 বাস্তব উদাহরণ: হোটেলের রুম বুকিং</h3>
+  <svg class="illus" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="malloc এবং calloc এর হোটেল রুম উদাহরণ">
+    <!-- left room malloc -->
+    <rect x="20" y="40" width="280" height="200" rx="14" fill="#fff" stroke="#f87171" stroke-width="3"/>
+    <rect x="20" y="40" width="280" height="34" rx="14" fill="#f87171"/>
+    <text x="160" y="63" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" fill="#fff">malloc() → রুম 101</text>
+    <rect x="45" y="150" width="120" height="50" rx="8" fill="#fca5a5"/><rect x="45" y="138" width="40" height="22" rx="6" fill="#fff" stroke="#f87171"/>
+    <g class="bob"><rect x="190" y="110" width="26" height="20" rx="3" fill="#a16207" transform="rotate(-15 203 120)"/></g>
+    <g class="bob" style="animation-delay:.6s"><circle cx="235" cy="185" r="11" fill="#78716c"/></g>
+    <g class="bob" style="animation-delay:1.1s"><rect x="250" y="120" width="22" height="28" rx="3" fill="#e5e7eb" stroke="#9ca3af" transform="rotate(12 261 134)"/></g>
+    <g class="bob" style="animation-delay:.3s"><path d="M95 105 l10 -14 l10 14 z" fill="#f59e0b"/></g>
+    <text x="210" y="222" font-family="JetBrains Mono,monospace" font-size="13" fill="#991b1b">? -8723 ? 3276</text>
+    <text x="160" y="268" text-anchor="middle" font-size="14" fill="#991b1b" font-family="Hind Siliguri,sans-serif">আগের গেস্টের জিনিস পড়ে আছে = Garbage value</text>
+    <text x="160" y="288" text-anchor="middle" font-size="13" fill="#64748b" font-family="Hind Siliguri,sans-serif">দ্রুত চাবি পেলেন, কিন্তু নিজে পরিষ্কার করতে হবে</text>
+    <!-- right room calloc -->
+    <rect x="340" y="40" width="280" height="200" rx="14" fill="#fff" stroke="#34d399" stroke-width="3"/>
+    <rect x="340" y="40" width="280" height="34" rx="14" fill="#34d399"/>
+    <text x="480" y="63" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" fill="#fff">calloc() → রুম 102</text>
+    <rect x="365" y="150" width="120" height="50" rx="8" fill="#a7f3d0"/><rect x="365" y="138" width="40" height="22" rx="6" fill="#fff" stroke="#34d399"/>
+    <path class="twinkle" d="M540 100 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5z" fill="#fbbf24"/>
+    <path class="twinkle" style="animation-delay:.5s" d="M585 150 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4z" fill="#fbbf24"/>
+    <path class="twinkle" style="animation-delay:1s" d="M520 175 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" fill="#fbbf24"/>
+    <text x="545" y="222" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#065f46">0 0 0 0 0</text>
+    <text x="480" y="268" text-anchor="middle" font-size="14" fill="#065f46" font-family="Hind Siliguri,sans-serif">রুম পরিষ্কার করে দেওয়া = সব মান 0</text>
+    <text x="480" y="288" text-anchor="middle" font-size="13" fill="#64748b" font-family="Hind Siliguri,sans-serif">পরিষ্কারে একটু সময় লাগে, কিন্তু নিশ্চিন্ত</text>
+    <text x="320" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#4f46e5" font-family="Hind Siliguri,sans-serif">Heap = হোটেল  ·  free() = চেক-আউট  ·  free না করা = Memory Leak</text>
+  </svg>
+  <div class="tbl-wrap"><table>
+    <tr><th>হোটেল</th><th>প্রোগ্রামিং</th></tr>
+    <tr><td>হোটেল ভবন</td><td>Heap memory</td></tr>
+    <tr><td>রুমের চাবি</td><td>Pointer (ptr)</td></tr>
+    <tr><td>অপরিষ্কার রুম দ্রুত পাওয়া</td><td>malloc(): garbage মান, দ্রুত</td></tr>
+    <tr><td>পরিষ্কার রুম, একটু দেরিতে</td><td>calloc(): সব 0, সামান্য ধীর</td></tr>
+    <tr><td>বেশি লোক এলে বড় রুমে শিফট</td><td>realloc()</td></tr>
+    <tr><td>চেক-আউট করে চাবি ফেরত</td><td>free(ptr)</td></tr>
+    <tr><td>চেক-আউট না করে চলে যাওয়া, রুম আটকে থাকে</td><td>Memory Leak</td></tr>
+    <tr><td>চেক-আউটের পর পুরনো চাবি দিয়ে ঢোকার চেষ্টা</td><td>Dangling pointer</td></tr>
+  </table></div>
+  <div class="demo">
+    <div class="demo-title">🎬 Heap মেমোরি অ্যানিমেশন <span class="live">LIVE</span></div>
+    <div class="legend"><span style="--c:#cbd5e1">অন্য প্রোগ্রামের</span><span style="--c:#fca5a5">malloc (garbage)</span><span style="--c:#a7f3d0">calloc (0)</span><span style="--c:#7f1d1d">Leak</span><span style="--c:transparent;">⬚ ফাঁকা</span></div>
+    <div class="heap" id="heap"></div>
+    <div class="btns">
+      <button class="btn bad" onclick="heapAlloc('m')">malloc(5 * sizeof(int))</button>
+      <button class="btn ok" onclick="heapAlloc('c')">calloc(5, sizeof(int))</button>
+      <button class="btn" onclick="heapFree()">free(ptr)</button>
+      <button class="btn wr" onclick="heapLeak()">ptr = NULL (free ছাড়াই) 😱</button>
+      <button class="btn ghost" onclick="heapReset()">↺ Reset</button>
+    </div>
+    <div class="log" id="heapLog">malloc বা calloc চাপুন…</div>
+  </div>
+</div>
+<div class="card">
+  <h3>কোড উদাহরণ</h3>
+  <div class="code" data-title="malloc_calloc.c"><script type="text/plain">
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n = 5;
+    int *a = (int*) malloc(n * sizeof(int));   // garbage
+    int *b = (int*) calloc(n, sizeof(int));    // সব 0
+
+    if (a == NULL || b == NULL) {
+        printf("Memory allocation failed!\n");
+        return 1;
+    }
+
+    printf("malloc: ");
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
+    printf("\ncalloc: ");
+    for (int i = 0; i < n; i++) printf("%d ", b[i]);
+
+    a = (int*) realloc(a, 10 * sizeof(int));   // size বাড়ালাম
+    printf("\nresized to 10 elements\n");
+
+    free(a);  a = NULL;                         // ফেরত + dangling এড়ানো
+    free(b);  b = NULL;
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output (malloc এর মান প্রতিবার ভিন্ন হতে পারে)</div><pre>malloc: 1543 0 -9821 32767 0
+calloc: 0 0 0 0 0
+resized to 10 elements</pre></div>
+  <h4>বাস্তব প্রয়োগ: ইউজার যতজন বলবে ততজনের নম্বর</h4>
+  <div class="code" data-title="dynamic_students.c"><script type="text/plain">
+int n;
+printf("How many students? ");
+scanf("%d", &n);                                  // ধরুন 3
+
+float *marks = (float*) malloc(n * sizeof(float));
+float sum = 0;
+for (int i = 0; i < n; i++) {
+    scanf("%f", &marks[i]);                       // 80 70 90
+    sum += marks[i];
+}
+printf("Average = %.2f\n", sum / n);              // Average = 80.00
+free(marks);
+</script></div>
+  <h4>malloc() vs calloc() পার্থক্য</h4>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>বিষয়</th><th>malloc()</th><th>calloc()</th></tr>
+    <tr><td>পূর্ণরূপ</td><td>Memory Allocation</td><td>Contiguous Allocation</td></tr>
+    <tr><td>Argument সংখ্যা</td><td>১টি: মোট byte</td><td>২টি: element সংখ্যা ও প্রতিটির size</td></tr>
+    <tr><td>Syntax</td><td><code>malloc(n * sizeof(int))</code></td><td><code>calloc(n, sizeof(int))</code></td></tr>
+    <tr><td>Initialization</td><td>করে না, ভেতরে Garbage value</td><td>সব byte 0 দিয়ে initialize করে</td></tr>
+    <tr><td>গতি</td><td>তুলনামূলক দ্রুত</td><td>0 বসানোর কারণে সামান্য ধীর</td></tr>
+    <tr><td>Block</td><td>একটি বড় block</td><td>n টি block (পাশাপাশি)</td></tr>
+    <tr><td>ব্যর্থ হলে</td><td>NULL</td><td>NULL</td></tr>
+    <tr><td>কখন ব্যবহার</td><td>সাথে সাথেই নিজে মান বসাবেন এমন ক্ষেত্রে</td><td>counter, array যেখানে শুরুতে 0 দরকার</td></tr>
+  </table></div>
+  <h4>Static (Stack) vs Dynamic (Heap) Memory</h4>
+  <div class="tbl-wrap"><table>
+    <tr><th>বিষয়</th><th>Static / Stack</th><th>Dynamic / Heap</th></tr>
+    <tr><td>কখন বরাদ্দ</td><td>Compile time</td><td>Runtime</td></tr>
+    <tr><td>Size</td><td>আগে ঠিক করা, বদলানো যায় না</td><td>প্রয়োজনে বাড়ানো/কমানো যায়</td></tr>
+    <tr><td>মুক্তি</td><td>নিজে থেকেই (function শেষে)</td><td>নিজেকে free() করতে হয়</td></tr>
+    <tr><td>উদাহরণ</td><td><code>int a[100];</code></td><td><code>malloc(n*sizeof(int))</code></td></tr>
+  </table></div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> pointer এর সবচেয়ে গুরুত্বপূর্ণ ব্যবহারের একটি: function এর ভেতর থেকে main এর variable বদলানো। এটাই <b>Call by Reference</b>।</div></div>
+</section>
+
+<!-- ================= 13 ================= -->
+<section class="topic" id="s13" data-num="১৩" data-title="Call by Value vs Call by Reference">
+<div class="topic-head"><div class="topic-num">১৩</div><h2>Call by Value ও Call by Reference</h2></div>
+<div class="card">
+  <div class="grid2">
+    <div class="def"><b>Call by Value:</b> function কে argument এর <b>মানের একটি কপি</b> পাঠানো হয়। function এর ভেতরে কপি বদলালে <b>আসল variable বদলায় না</b>।</div>
+    <div class="def" style="border-color:var(--ok)"><b>Call by Reference:</b> function কে argument এর <b>address</b> পাঠানো হয় (C তে pointer দিয়ে)। function সেই address এ গিয়ে <b>আসল variable-ই বদলে দেয়</b>।</div>
+  </div>
+  <div class="grid2">
+    <div class="box warn"><b>📄 সহজ উদাহরণ: ফটোকপি</b><br>আপনার নোটের ফটোকপি বন্ধুকে দিলেন। সে ফটোকপিতে যা খুশি লিখুক, আপনার আসল খাতা অপরিবর্তিত থাকে। এটা <b>Call by Value</b>।</div>
+    <div class="box tip"><b>🔗 সহজ উদাহরণ: Google Doc লিংক</b><br>আপনার Google Doc এর edit লিংক দিলেন। বন্ধু যা বদলাবে, আপনার আসল ফাইলেই বদলাবে। এটা <b>Call by Reference</b>।</div>
+  </div>
+  <div class="demo">
+    <div class="demo-title">🎬 Swap অ্যানিমেশন <span class="live">LIVE</span></div>
+    <div class="cb-grid">
+      <div class="frame"><h4>main()</h4><div class="vars"><div class="vbox" id="cbA"><b>a · 1000</b><span>10</span></div><div class="vbox" id="cbB"><b>b · 1004</b><span>20</span></div></div></div>
+      <div class="frame fn dim" id="cbFn"><h4 id="cbFnT">swap( ? )</h4><div class="vars"><div class="vbox" id="cbX"><b>x</b><span>-</span></div><div class="vbox" id="cbY"><b>y</b><span>-</span></div></div></div>
+    </div>
+    <div class="btns" style="justify-content:center">
+      <button class="btn wr" onclick="cbRun('val')">swapByValue(a, b)</button>
+      <button class="btn ok" onclick="cbRun('ref')">swapByRef(&amp;a, &amp;b)</button>
+      <button class="btn ghost" onclick="cbReset()">↺ Reset</button>
+    </div>
+    <div class="log" id="cbLog">একটি বাটন চাপুন এবং দেখুন main এর a, b বদলায় কিনা।</div>
+  </div>
+  <div class="code" data-title="swap.c"><script type="text/plain">
+#include <stdio.h>
+
+void swapByValue(int x, int y) {      // কপি আসে
+    int t = x;  x = y;  y = t;
+    printf("Inside function: x=%d, y=%d\n", x, y);
+}
+
+void swapByRef(int *x, int *y) {      // address আসে
+    int t = *x;  *x = *y;  *y = t;
+}
+
+int main() {
+    int a = 10, b = 20;
+
+    swapByValue(a, b);
+    printf("After call by value     : a=%d, b=%d\n", a, b);
+
+    swapByRef(&a, &b);
+    printf("After call by reference : a=%d, b=%d\n", a, b);
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>Inside function: x=20, y=10
+After call by value     : a=10, b=20
+After call by reference : a=20, b=10</pre></div>
+  <div class="box tip"><b>💡 C++ এ আসল Reference:</b> C++ এ pointer ছাড়াই <code>&amp;</code> দিয়ে reference পাঠানো যায়:<br><code>void swap(int &amp;x, int &amp;y) { int t = x; x = y; y = t; }</code> → কল: <code>swap(a, b);</code></div>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>বিষয়</th><th>Call by Value</th><th>Call by Reference</th></tr>
+    <tr><td>কী পাঠানো হয়</td><td>মানের কপি</td><td>variable এর address</td></tr>
+    <tr><td>Parameter</td><td>সাধারণ variable: <code>int x</code></td><td>pointer: <code>int *x</code> (C++ এ <code>int &amp;x</code>)</td></tr>
+    <tr><td>কল করার ধরন</td><td><code>func(a)</code></td><td><code>func(&amp;a)</code></td></tr>
+    <tr><td>আসল মানে প্রভাব</td><td>❌ পরিবর্তন হয় না</td><td>✅ পরিবর্তন হয়</td></tr>
+    <tr><td>মেমোরি</td><td>আলাদা কপি তৈরি হয়, বেশি লাগে</td><td>কপি হয় না, শুধু address (সাশ্রয়ী)</td></tr>
+    <tr><td>নিরাপত্তা</td><td>বেশি নিরাপদ, আসল ডেটা সুরক্ষিত</td><td>ভুল করে আসল ডেটা নষ্ট হতে পারে</td></tr>
+    <tr><td>বড় ডেটা (struct)</td><td>ধীর (পুরোটা কপি হয়)</td><td>দ্রুত</td></tr>
+    <tr><td>কখন ব্যবহার</td><td>শুধু মান পড়তে হলে</td><td>মান বদলাতে বা একাধিক মান ফেরত দিতে হলে</td></tr>
+  </table></div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> swap, loop সব জায়গায় আমরা <code>i++</code> লিখছি। <code>i++</code> আর <code>++i</code> এর সূক্ষ্ম পার্থক্য এবার বুঝি।</div></div>
+</section>
+
+<!-- ================= 14 ================= -->
+<section class="topic" id="s14" data-num="১৪" data-title="Increment ও Decrement">
+<div class="topic-head"><div class="topic-num">১৪</div><h2>Increment (++) ও Decrement (--)</h2></div>
+<div class="card">
+  <h3>সংজ্ঞা</h3>
+  <div class="def"><b>Increment (++)</b> operator variable এর মান ১ বাড়ায়, <b>Decrement (--)</b> ১ কমায়। দুটোই <b>unary</b> operator। অবস্থান অনুযায়ী দুই ধরন: <b>Prefix</b> (<code>++x</code>: আগে বাড়াও, পরে ব্যবহার করো) এবং <b>Postfix</b> (<code>x++</code>: আগে ব্যবহার করো, পরে বাড়াও)।</div>
+  <div class="box analogy"><b>☕ সহজে মনে রাখুন:</b><br><b>x++ (Postfix)</b> = "আগে চা খাও, পরে বিল বাড়াও": পুরনো মান কাজে লাগে, তারপর বাড়ে।<br><b>++x (Prefix)</b> = "আগে বিল বাড়াও, পরে চা খাও": আগে বাড়ে, তারপর নতুন মান কাজে লাগে।</div>
+  <div class="demo">
+    <div class="demo-title">🎬 ধাপে ধাপে Increment/Decrement <span class="live">LIVE</span></div>
+    <div class="btns">শুরুর x = <input class="inp" id="incX" type="number" value="5"> <button class="btn ghost" onclick="incReset()">↺ সেট</button></div>
+    <div class="vars" style="margin:10px 0"><div class="vbox" id="incXB" style="min-width:100px"><b>x</b><span>5</span></div><div class="vbox" id="incYB" style="min-width:100px"><b>y</b><span>-</span></div></div>
+    <div class="btns" style="justify-content:center">
+      <button class="btn" onclick="incDo('x++')">y = x++;</button>
+      <button class="btn ok" onclick="incDo('++x')">y = ++x;</button>
+      <button class="btn wr" onclick="incDo('x--')">y = x--;</button>
+      <button class="btn bad" onclick="incDo('--x')">y = --x;</button>
+    </div>
+    <ul class="steps" id="incSteps"></ul>
+    <div class="log" id="incLog">// ইতিহাস</div>
+  </div>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Expression</th><th>নাম</th><th>কাজের ক্রম</th><th>x=5 হলে y</th><th>পরে x</th></tr>
+    <tr><td>y = ++x</td><td>Pre-increment</td><td>আগে x+1, পরে y তে বসাও</td><td>6</td><td>6</td></tr>
+    <tr><td>y = x++</td><td>Post-increment</td><td>আগে y তে বসাও, পরে x+1</td><td>5</td><td>6</td></tr>
+    <tr><td>y = --x</td><td>Pre-decrement</td><td>আগে x-1, পরে y তে বসাও</td><td>4</td><td>4</td></tr>
+    <tr><td>y = x--</td><td>Post-decrement</td><td>আগে y তে বসাও, পরে x-1</td><td>5</td><td>4</td></tr>
+  </table></div>
+  <div class="code" data-title="incdec.c"><script type="text/plain">
+#include <stdio.h>
+int main() {
+    int x = 5, y;
+
+    y = x++;  printf("y = x++ -> y=%d, x=%d\n", y, x);   // 5, 6
+    y = ++x;  printf("y = ++x -> y=%d, x=%d\n", y, x);   // 7, 7
+    y = x--;  printf("y = x-- -> y=%d, x=%d\n", y, x);   // 7, 6
+    y = --x;  printf("y = --x -> y=%d, x=%d\n", y, x);   // 5, 5
+
+    int a = 3;
+    int b = a++ * 2;      // 3*2 = 6, তারপর a = 4
+    int c = ++a * 2;      // a = 5, তারপর 5*2 = 10
+    printf("a=%d, b=%d, c=%d\n", a, b, c);
+
+    for (int i = 3; i > 0; i--)        // loop এ decrement
+        printf("countdown %d\n", i);
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>y = x++ -> y=5, x=6
+y = ++x -> y=7, x=7
+y = x-- -> y=7, x=6
+y = --x -> y=5, x=5
+a=5, b=6, c=10
+countdown 3
+countdown 2
+countdown 1</pre></div>
+  <div class="box tip"><b>💡 লুপে:</b> <code>for(i=0; i&lt;5; i++)</code> আর <code>for(i=0; i&lt;5; ++i)</code> একই ফল দেয়, কারণ সেখানে মানটা আলাদাভাবে কোথাও ব্যবহার হচ্ছে না।</div>
+  <div class="box danger"><b>⚠️ ফাঁদ:</b> একই expression এ একই variable একাধিকবার বদলানো, যেমন <code>i = i++ + ++i;</code> বা <code>printf("%d %d", i++, i++);</code>, হলো <b>Undefined Behaviour</b>। ভিন্ন কম্পাইলারে ভিন্ন উত্তর আসে, এমন কোড লিখবেন না।</div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> C এর সব ভিত্তি শেষ। struct এ শুধু ডেটা রাখা যায়, function রাখা যায় না। যদি ডেটা ও function একসাথে রাখা যেত? সেই ধারণা থেকেই এসেছে <b>Object Oriented Programming</b>।</div></div>
+</section>
+
+<!-- ================= 15 ================= -->
+<section class="topic" id="s15" data-num="১৫" data-title="OOP: Class, Object, Attribute, Method">
+<div class="topic-head"><div class="topic-num">১৫</div><h2>OOP এর পূর্ণ ধারণা: Class, Object, Attribute, Method</h2></div>
+<div class="card">
+  <h3>OOP কী?</h3>
+  <div class="def"><b>Object Oriented Programming (OOP)</b> হলো একটি প্রোগ্রামিং পদ্ধতি যেখানে প্রোগ্রামকে বাস্তব জগতের মতো <b>object</b> দিয়ে গঠন করা হয়। প্রতিটি object এর থাকে <b>ডেটা (attribute)</b> এবং সেই ডেটা নিয়ে কাজ করার <b>function (method)</b>, দুটো একসাথে। উদাহরণ ভাষা: <b>C++, Java, Python, C#</b>।</div>
+  <h4>কোনটা থেকে কোনটা আসে?</h4>
+  <div class="flow vsm" data-speed="1300">
+    <div class="fstep"><span class="ico">📐</span><b>Class</b><small>নকশা / Blueprint</small></div><span class="farrow"></span>
+    <div class="fstep"><span class="ico">🏭</span><b>Instantiate</b><small>new / declare</small></div><span class="farrow"></span>
+    <div class="fstep"><span class="ico">🏠</span><b>Object</b><small>বাস্তব জিনিস</small></div><span class="farrow"></span>
+    <div class="fstep"><span class="ico">🏷️</span><b>Attribute</b><small>অবস্থা (State)</small></div><span class="farrow"></span>
+    <div class="fstep"><span class="ico">⚡</span><b>Method</b><small>আচরণ (Behaviour)</small></div>
+  </div>
+  <svg class="illus" viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="একটি Class নকশা থেকে তিনটি Object বাড়ি তৈরি">
+    <defs><pattern id="gridp" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#93c5fd" stroke-width=".6"/></pattern></defs>
+    <rect x="20" y="30" width="170" height="160" rx="12" fill="#1e40af"/><rect x="20" y="30" width="170" height="160" rx="12" fill="url(#gridp)"/>
+    <path d="M60 120 L105 80 L150 120 V170 H60 Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <rect x="92" y="135" width="24" height="35" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="105" y="56" text-anchor="middle" fill="#fff" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700">class House</text>
+    <text x="105" y="214" text-anchor="middle" fill="#3b82f6" font-family="Hind Siliguri,sans-serif" font-size="14" font-weight="700">Class = নকশা (জায়গা নেয় না)</text>
+    <path class="dashmove" d="M195 110 C 260 110, 280 60, 330 60" fill="none" stroke="#f59e0b" stroke-width="3"/>
+    <path class="dashmove" d="M195 110 L 330 115" fill="none" stroke="#f59e0b" stroke-width="3"/>
+    <path class="dashmove" d="M195 110 C 260 110, 280 170, 330 170" fill="none" stroke="#f59e0b" stroke-width="3"/>
+    <g><path d="M345 70 L370 45 L395 70 V95 H345Z" fill="#ef4444"/><rect x="363" y="76" width="12" height="19" fill="#fff"/><text x="410" y="70" font-family="JetBrains Mono,monospace" font-size="13" fill="#ef4444" font-weight="700">h1: color="red", rooms=3</text></g>
+    <g><path d="M345 125 L370 100 L395 125 V150 H345Z" fill="#10b981"/><rect x="363" y="131" width="12" height="19" fill="#fff"/><text x="410" y="128" font-family="JetBrains Mono,monospace" font-size="13" fill="#10b981" font-weight="700">h2: color="green", rooms=4</text></g>
+    <g><path d="M345 180 L370 155 L395 180 V205 H345Z" fill="#3b82f6"/><rect x="363" y="186" width="12" height="19" fill="#fff"/><text x="410" y="185" font-family="JetBrains Mono,monospace" font-size="13" fill="#3b82f6" font-weight="700">h3: color="blue", rooms=2</text></g>
+    <text x="490" y="222" text-anchor="middle" fill="#10b981" font-family="Hind Siliguri,sans-serif" font-size="14" font-weight="700">Object = বাস্তব বাড়ি (মেমোরি নেয়)</text>
+  </svg>
+</div>
+<div class="card">
+  <h3>মূল পরিভাষা</h3>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>পরিভাষা</th><th>সংজ্ঞা</th><th>বাস্তব উদাহরণ (Car)</th><th>C++ কোডে</th></tr>
+    <tr><td>Class</td><td>object তৈরির নকশা/টেমপ্লেট। নিজে মেমোরি নেয় না।</td><td>গাড়ির ডিজাইন</td><td><code>class Car { ... };</code></td></tr>
+    <tr><td>Object</td><td>class এর বাস্তব নমুনা (instance), মেমোরি নেয়</td><td>আপনার লাল Toyota</td><td><code>Car myCar;</code></td></tr>
+    <tr><td>Attribute (Data Member / Property)</td><td>object এর বৈশিষ্ট্য বা অবস্থা</td><td>color, speed, model</td><td><code>string color;</code></td></tr>
+    <tr><td>Method (Member Function)</td><td>object যা করতে পারে (আচরণ)</td><td>start(), brake(), horn()</td><td><code>void start() {...}</code></td></tr>
+    <tr><td>Constructor</td><td>object তৈরির সময় নিজে থেকেই চলে, initialize করে। নাম class এর নামেই, return type নেই।</td><td>কারখানায় গাড়ি তৈরি</td><td><code>Car(string c) {...}</code></td></tr>
+    <tr><td>Destructor</td><td>object ধ্বংসের সময় চলে, resource মুক্ত করে</td><td>গাড়ি স্ক্র্যাপ করা</td><td><code>~Car() {...}</code></td></tr>
+    <tr><td>this pointer</td><td>বর্তমান object নিজেকে নির্দেশ করে</td><td>"আমার নিজের" রং</td><td><code>this-&gt;color = color;</code></td></tr>
+  </table></div>
+  <h4>Access Specifier</h4>
+  <div class="tbl-wrap"><table>
+    <tr><th>Specifier</th><th>class এর ভেতরে</th><th>Child class এ</th><th>বাইরে থেকে</th></tr>
+    <tr><td>public</td><td>✅</td><td>✅</td><td>✅</td></tr>
+    <tr><td>protected</td><td>✅</td><td>✅</td><td>❌</td></tr>
+    <tr><td>private (C++ class এ ডিফল্ট)</td><td>✅</td><td>❌</td><td>❌</td></tr>
+  </table></div>
+  <div class="demo">
+    <div class="demo-title">🏭 Object Factory: Class থেকে Object বানান <span class="live">LIVE</span></div>
+    <div class="class-card">
+      <div class="cn">class Student</div>
+      <div class="sec">// Attributes</div>
+      <div>string name;<br>int roll;<br>float cgpa;</div>
+      <div class="sec">// Methods</div>
+      <div>void showInfo();<br>bool isMeritorious();</div>
+    </div>
+    <div class="btns" style="justify-content:center">
+      <button class="btn" onclick="newObject()">➕ Student sN(...) তৈরি করুন</button>
+      <button class="btn ghost" onclick="clearObjects()">🗑 সব মুছুন (Destructor)</button>
+    </div>
+    <div class="log" id="objLog">একটি class থেকে যত খুশি object বানানো যায়, প্রতিটির নিজস্ব ডেটা থাকে।</div>
+    <div class="objs" id="objs"></div>
+  </div>
+  <div class="code" data-title="student.cpp"><script type="text/plain">
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student {
+public:
+    // Attributes (data members)
+    string name;
+    int    roll;
+    float  cgpa;
+
+    // Constructor
+    Student(string name, int roll, float cgpa) {
+        this->name = name;           // this = বর্তমান object
+        this->roll = roll;
+        this->cgpa = cgpa;
+    }
+
+    // Methods (member functions)
+    void showInfo() {
+        cout << "Roll " << roll << ": " << name << " (CGPA " << cgpa << ")" << endl;
+    }
+    bool isMeritorious() { return cgpa >= 3.5; }
+
+    // Destructor
+    ~Student() { cout << name << " object destroyed" << endl; }
+};
+
+int main() {
+    Student s1("Rahim", 101, 3.80);      // object ১
+    Student s2("Karim", 102, 3.20);      // object ২
+    s1.showInfo();
+    s2.showInfo();
+    if (s1.isMeritorious()) cout << s1.name << " is meritorious" << endl;
+    return 0;                            // এখানে destructor চলবে
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>Roll 101: Rahim (CGPA 3.8)
+Roll 102: Karim (CGPA 3.2)
+Rahim is meritorious
+Karim object destroyed
+Rahim object destroyed</pre></div>
+  <div class="box tip"><b>💡</b> Destructor উল্টো ক্রমে চলে: শেষে তৈরি হওয়া object (s2) আগে ধ্বংস হয়, কারণ stack এ <b>LIFO</b> নিয়ম।</div>
+</div>
+<div class="card">
+  <h3>📚 প্রজেক্ট উদাহরণ: Library Management System</h3>
+  <p>বাস্তব প্রজেক্টে একাধিক class মিলে কাজ করে। এখানে <b>Book</b> একটি বইকে বোঝায়, আর <b>Library</b> অনেকগুলো Book object ধারণ ও পরিচালনা করে।</p>
+  <div class="flow" data-speed="1100">
+    <div class="fstep"><span class="ico">🏛️</span><b>Library</b><small>books[], addBook(), issueBook(), showAll()</small></div><span class="farrow"></span>
+    <div class="fstep"><span class="ico">📕</span><b>Book</b><small>id, title, isIssued · issue(), display()</small></div>
+  </div>
+  <div class="code" data-title="library.cpp"><script type="text/plain">
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+class Book {
+private:
+    int    id;
+    string title;
+    bool   isIssued;
+public:
+    Book(int i, string t) : id(i), title(t), isIssued(false) {}
+    int getId() { return id; }
+    bool issue() {
+        if (isIssued) return false;      // আগেই issue করা
+        isIssued = true;
+        return true;
+    }
+    void display() {
+        cout << id << ". " << title << (isIssued ? " [Issued]" : " [Available]") << endl;
+    }
+};
+
+class Library {
+private:
+    vector<Book> books;                  // অনেক Book object
+public:
+    void addBook(Book b) { books.push_back(b); }
+    void issueBook(int id) {
+        for (Book &b : books) {
+            if (b.getId() == id) {
+                cout << (b.issue() ? "Issued successfully!" : "Already issued!") << endl;
+                return;
+            }
+        }
+        cout << "Book not found!" << endl;
+    }
+    void showAll() { for (Book &b : books) b.display(); }
+};
+
+int main() {
+    Library lib;
+    lib.addBook(Book(1, "Let Us C"));
+    lib.addBook(Book(2, "Clean Code"));
+    lib.issueBook(1);
+    lib.issueBook(1);
+    lib.issueBook(5);
+    lib.showAll();
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>Issued successfully!
+Already issued!
+Book not found!
+1. Let Us C [Issued]
+2. Clean Code [Available]</pre></div>
+  <div class="box tip"><b>✅ OOP এর সুবিধা:</b> বাস্তব জগতের মতো মডেলিং, ডেটা নিরাপত্তা, কোড reuse, সহজ রক্ষণাবেক্ষণ, বড় দলে কাজ ভাগ করা সহজ, নতুন feature যোগ করা সহজ।</div>
+</div>
+<div class="bridge"><span class="bi">➡️</span><div><b>পরের ধাপ:</b> OOP চারটি মূল স্তম্ভের (Pillar) উপর দাঁড়িয়ে আছে: <b>Encapsulation, Abstraction, Inheritance, Polymorphism</b>।</div></div>
+</section>
+
+<!-- ================= 16 ================= -->
+<section class="topic" id="s16" data-num="১৬" data-title="OOP এর ৪ স্তম্ভ + Overloading vs Overriding">
+<div class="topic-head"><div class="topic-num">১৬</div><h2>OOP এর ৪টি মূল স্তম্ভ</h2></div>
+<div class="card">
+  <div class="flow" data-speed="1300">
+    <div class="fstep"><span class="ico">💊</span><b>Encapsulation</b><small>ডেটা লুকিয়ে রাখা</small></div>
+    <div class="fstep"><span class="ico">🎭</span><b>Abstraction</b><small>জটিলতা লুকানো</small></div>
+    <div class="fstep"><span class="ico">🧬</span><b>Inheritance</b><small>উত্তরাধিকার</small></div>
+    <div class="fstep"><span class="ico">🦎</span><b>Polymorphism</b><small>এক নাম, বহু রূপ</small></div>
+  </div>
+</div>
+
+<!-- Encapsulation -->
+<div class="card">
+  <h3>১. Encapsulation (এনক্যাপসুলেশন)</h3>
+  <div class="def"><b>Encapsulation</b> হলো ডেটা (attribute) এবং সেই ডেটা নিয়ে কাজ করা method কে একটি ইউনিটে (class) <b>বেঁধে রাখা</b> এবং ডেটাকে <code>private</code> করে বাইরে থেকে <b>সরাসরি access বন্ধ করা</b>। ডেটা শুধু public method (getter/setter) দিয়ে নিয়ন্ত্রিতভাবে ব্যবহার করা যায়। একে <b>Data Hiding</b>-ও বলে।</div>
+  <div class="capsule"><div style="background:#ef4444">🔒 Data<br><small>balance</small></div><div style="background:#3b82f6">⚙️ Methods<br><small>deposit() · withdraw()</small></div></div>
+  <div class="box analogy"><b>🏦 বাস্তব উদাহরণ:</b> ব্যাংকের ভল্ট। আপনি ভল্টে ঢুকে নিজে টাকা নিতে পারবেন না (private)। কাউন্টারে (public method) গেলে ক্যাশিয়ার যাচাই করে টাকা দেবে বা জমা নেবে।</div>
+  <div class="demo">
+    <div class="demo-title">🎬 BankAccount Encapsulation <span class="live">LIVE</span></div>
+    <div class="vault" id="vault"><span class="lock">🔐</span><div><div style="font-size:13px;color:var(--muted)">private: double balance</div><div class="bal" id="encBal">0.00 Tk</div></div></div>
+    <div class="btns">amount <input class="inp" id="encAmt" type="number" value="5000">
+      <button class="btn ok" onclick="encDo('dep')">acc.deposit(amount)</button>
+      <button class="btn wr" onclick="encDo('wd')">acc.withdraw(amount)</button>
+      <button class="btn alt" onclick="encDo('get')">acc.getBalance()</button>
+      <button class="btn bad" onclick="encDo('direct')">acc.balance = 1000000; 😈</button>
+    </div>
+    <div class="log" id="encLog">BankAccount acc;   // balance = 0</div>
+  </div>
+  <div class="code" data-title="encapsulation.cpp"><script type="text/plain">
+class BankAccount {
+private:
+    double balance;                       // লুকানো ডেটা
+public:
+    BankAccount() { balance = 0; }
+    void deposit(double amount) {         // setter + validation
+        if (amount > 0) balance += amount;
+    }
+    bool withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            return true;
+        }
+        return false;
+    }
+    double getBalance() { return balance; }   // getter
+};
+
+int main() {
+    BankAccount acc;
+    acc.deposit(5000);
+    acc.withdraw(1500);
+    cout << "Balance: " << acc.getBalance() << endl;
+    // acc.balance = 1000000;   // ❌ error: 'balance' is private
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>Balance: 3500</pre></div>
+</div>
+
+<!-- Abstraction -->
+<div class="card">
+  <h3>২. Abstraction (অ্যাবস্ট্রাকশন)</h3>
+  <div class="def"><b>Abstraction</b> হলো ব্যবহারকারীকে শুধু <b>প্রয়োজনীয় বিষয় (কী করে)</b> দেখানো এবং <b>ভেতরের জটিল বাস্তবায়ন (কীভাবে করে)</b> লুকিয়ে রাখা। C++ এ <b>abstract class</b> (অন্তত একটি <b>pure virtual function</b> <code>= 0</code> সহ) ও interface দিয়ে এটি করা হয়। Abstract class এর object বানানো যায় না।</div>
+  <div class="box analogy"><b>🚗 বাস্তব উদাহরণ:</b> গাড়ি চালাতে শুধু চাবি ঘোরাতে হয়। ভেতরে battery check, fuel inject, spark, piston: এসব জানার দরকার নেই। একইভাবে bKash এ "Send Money" চাপলেই হয়, সার্ভারে কী ঘটে আপনি দেখেন না।</div>
+  <div class="demo">
+    <div class="demo-title">🎬 car.start() এর পেছনে কী লুকানো? <span class="live">LIVE</span></div>
+    <label style="display:flex;gap:8px;align-items:center;font-size:15px"><input type="checkbox" id="absShow"> ভেতরের (hidden) কাজ দেখাও</label>
+    <div class="hidden-steps" id="absSteps"><span>checkBattery()</span><span>pumpFuel()</span><span>igniteSpark()</span><span>rotateEngine()</span></div>
+    <div class="btns"><button class="btn" onclick="absStart()">🔑 car.start()</button></div>
+    <div class="log" id="absLog">ব্যবহারকারী শুধু start() জানে।</div>
+  </div>
+  <div class="code" data-title="abstraction.cpp"><script type="text/plain">
+#include <iostream>
+using namespace std;
+
+class Payment {                         // Abstract class
+public:
+    virtual void pay(double amount) = 0;  // pure virtual: শুধু "কী"
+    virtual ~Payment() {}
+};
+
+class Bkash : public Payment {
+public:
+    void pay(double amount) override {    // "কীভাবে" এখানে লুকানো
+        cout << "Paid " << amount << " Tk via bKash" << endl;
+    }
+};
+
+class Card : public Payment {
+public:
+    void pay(double amount) override {
+        cout << "Paid " << amount << " Tk via Visa Card" << endl;
+    }
+};
+
+void checkout(Payment &p, double bill) {  // ভেতরের বিবরণ জানার দরকার নেই
+    p.pay(bill);
+}
+
+int main() {
+    Bkash b;  Card c;
+    checkout(b, 550);
+    checkout(c, 1200);
+    // Payment p;   // ❌ abstract class এর object হয় না
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>Paid 550 Tk via bKash
+Paid 1200 Tk via Visa Card</pre></div>
+  <h4>Encapsulation vs Abstraction</h4>
+  <div class="tbl-wrap"><table>
+    <tr><th>বিষয়</th><th>Encapsulation</th><th>Abstraction</th></tr>
+    <tr><td>মূল লক্ষ্য</td><td>ডেটা লুকানো ও সুরক্ষা</td><td>জটিলতা (implementation) লুকানো</td></tr>
+    <tr><td>প্রশ্ন</td><td>"ডেটা কে access করতে পারবে?"</td><td>"ব্যবহারকারী কী দেখবে?"</td></tr>
+    <tr><td>স্তর</td><td>Implementation level</td><td>Design level</td></tr>
+    <tr><td>উপায়</td><td>private/protected + getter/setter</td><td>abstract class, pure virtual, interface</td></tr>
+    <tr><td>উদাহরণ</td><td>ব্যাংকের ভল্ট</td><td>গাড়ির স্টিয়ারিং ও চাবি</td></tr>
+  </table></div>
+</div>
+
+<!-- Inheritance -->
+<div class="card">
+  <h3>৩. Inheritance (ইনহেরিট্যান্স)</h3>
+  <div class="def"><b>Inheritance</b> হলো একটি class (<b>Child / Derived / Sub class</b>) অন্য একটি class (<b>Parent / Base / Super class</b>) এর attribute ও method <b>উত্তরাধিকার সূত্রে পায়</b>। ফলে একই কোড বারবার লিখতে হয় না (Code Reusability), এবং "<b>IS-A</b>" সম্পর্ক তৈরি হয়: Dog IS-A Animal।</div>
+  <div class="box analogy"><b>👨‍👦 বাস্তব উদাহরণ:</b> সন্তান বাবা-মায়ের কাছ থেকে চোখের রং, উচ্চতা পায় (inherited), আবার নিজের আলাদা গুণও থাকে (যেমন গিটার বাজানো)।</div>
+  <div class="tree">
+    <div class="node">class Animal<small>name · eat() · sleep()</small></div>
+    <div class="conn"></div>
+    <div class="children">
+      <div><div class="node" style="background:var(--ok)">class Dog<small>✓ eat() ✓ sleep() + bark()</small></div></div>
+      <div><div class="node" style="background:var(--acc)">class Cat<small>✓ eat() ✓ sleep() + meow()</small></div></div>
+      <div><div class="node" style="background:var(--warn)">class Bird<small>✓ eat() ✓ sleep() + fly()</small></div></div>
+    </div>
+  </div>
+  <h4>Inheritance এর প্রকারভেদ</h4>
+  <div class="inh-types">
+    <div class="mini"><div class="t">Single</div><div class="mrow"><span class="mb">A</span></div><div class="ma">↓</div><div class="mrow"><span class="mb">B</span></div></div>
+    <div class="mini"><div class="t">Multilevel</div><div class="mrow"><span class="mb">A</span></div><div class="ma">↓</div><div class="mrow"><span class="mb">B</span></div><div class="ma">↓</div><div class="mrow"><span class="mb">C</span></div></div>
+    <div class="mini"><div class="t">Multiple</div><div class="mrow"><span class="mb">A</span><span class="mb">B</span></div><div class="ma">↘ ↙</div><div class="mrow"><span class="mb">C</span></div></div>
+    <div class="mini"><div class="t">Hierarchical</div><div class="mrow"><span class="mb">A</span></div><div class="ma">↙ ↓ ↘</div><div class="mrow"><span class="mb">B</span><span class="mb">C</span><span class="mb">D</span></div></div>
+    <div class="mini"><div class="t">Hybrid</div><div class="mrow"><span class="mb">A</span></div><div class="ma">↙ ↘</div><div class="mrow"><span class="mb">B</span><span class="mb">C</span></div><div class="ma">↘ ↙</div><div class="mrow"><span class="mb">D</span></div></div>
+  </div>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>ধরন</th><th>বর্ণনা</th><th>বাস্তব উদাহরণ</th></tr>
+    <tr><td>Single</td><td>এক parent → এক child</td><td>Animal → Dog</td></tr>
+    <tr><td>Multilevel</td><td>parent → child → grandchild</td><td>Grandfather → Father → Son</td></tr>
+    <tr><td>Multiple</td><td>একাধিক parent → এক child (C++ এ আছে, Java তে class দিয়ে নেই)</td><td>Camera + Phone → Smartphone</td></tr>
+    <tr><td>Hierarchical</td><td>এক parent → একাধিক child</td><td>Shape → Circle, Square, Triangle</td></tr>
+    <tr><td>Hybrid</td><td>একাধিক ধরনের মিশ্রণ (Diamond problem হতে পারে, virtual inheritance দিয়ে সমাধান)</td><td>A → B, C → D</td></tr>
+  </table></div>
+  <div class="code" data-title="inheritance.cpp"><script type="text/plain">
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Animal {                          // Parent / Base
+protected:
+    string name;                        // child access পাবে
+public:
+    Animal(string n) : name(n) {}
+    void eat() { cout << name << " is eating" << endl; }
+};
+
+class Dog : public Animal {             // Child / Derived
+public:
+    Dog(string n) : Animal(n) {}        // parent constructor কল
+    void bark() { cout << name << " says Woof!" << endl; }
+};
+
+class Puppy : public Dog {              // Multilevel
+public:
+    Puppy(string n) : Dog(n) {}
+    void play() { cout << name << " is playing" << endl; }
+};
+
+int main() {
+    Puppy p("Tommy");
+    p.eat();      // Animal থেকে পাওয়া
+    p.bark();     // Dog থেকে পাওয়া
+    p.play();     // নিজের
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>Tommy is eating
+Tommy says Woof!
+Tommy is playing</pre></div>
+</div>
+
+<!-- Polymorphism -->
+<div class="card">
+  <h3>৪. Polymorphism (পলিমরফিজম)</h3>
+  <div class="def"><b>Polymorphism</b> (Poly = বহু, Morph = রূপ) মানে <b>একই নামের function/operator ভিন্ন পরিস্থিতিতে ভিন্নভাবে আচরণ করা</b>। দুই প্রকার:<br>① <b>Compile-time (Static)</b>: Function Overloading, Operator Overloading<br>② <b>Run-time (Dynamic)</b>: Function Overriding (virtual function দিয়ে)</div>
+  <div class="box analogy"><b>🧑 বাস্তব উদাহরণ:</b> একজন মানুষ বাড়িতে বাবা, অফিসে ম্যানেজার, মাঠে খেলোয়াড়। মানুষ একজনই, কিন্তু পরিস্থিতি অনুযায়ী আচরণ আলাদা। একইভাবে "+" সংখ্যার ক্ষেত্রে যোগ করে, string এর ক্ষেত্রে জোড়া লাগায়।</div>
+  <div class="demo">
+    <div class="demo-title">🎬 Run-time Polymorphism: s-&gt;area() <span class="live">LIVE</span></div>
+    <div class="btns" style="justify-content:center">
+      <button class="btn" style="background:#db2777" onclick="polyShow('circle')">s = new Circle(2)</button>
+      <button class="btn" style="background:#2563eb" onclick="polyShow('rect')">s = new Rectangle(4, 5)</button>
+      <button class="btn wr" onclick="polyShow('tri')">s = new Triangle(6, 4)</button>
+    </div>
+    <div class="stage" id="polyStage"><span style="color:var(--muted)">একটি shape বেছে নিন</span></div>
+    <div class="log" id="polyLog">Shape *s;   // একই pointer, ভিন্ন object</div>
+  </div>
+  <div class="demo">
+    <div class="demo-title">🎬 Compile-time Polymorphism: Overloading <span class="live">LIVE</span></div>
+    <div class="sig" id="sigList"><div>int add(int a, int b)</div><div>double add(double a, double b)</div><div>int add(int a, int b, int c)</div></div>
+    <div class="btns">
+      <button class="btn" onclick="ovl(0)">calc.add(2, 3)</button>
+      <button class="btn alt" onclick="ovl(1)">calc.add(2.5, 3.1)</button>
+      <button class="btn ok" onclick="ovl(2)">calc.add(1, 2, 3)</button>
+    </div>
+    <div class="log" id="ovlLog">কম্পাইলার argument দেখে আগেই ঠিক করে কোন add() চলবে।</div>
+  </div>
+  <h4>Method Overloading (Compile-time)</h4>
+  <div class="def">একই class এ <b>একই নামের একাধিক method</b>, কিন্তু <b>parameter এর সংখ্যা বা type ভিন্ন</b>। শুধু return type ভিন্ন হলে overloading হয় না।</div>
+  <div class="code" data-title="overloading.cpp"><script type="text/plain">
+class Calculator {
+public:
+    int    add(int a, int b)        { return a + b; }
+    double add(double a, double b)  { return a + b; }
+    int    add(int a, int b, int c) { return a + b + c; }
+};
+
+int main() {
+    Calculator calc;
+    cout << calc.add(2, 3)     << endl;   // int version
+    cout << calc.add(2.5, 3.1) << endl;   // double version
+    cout << calc.add(1, 2, 3)  << endl;   // 3-parameter version
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>5
+5.6
+6</pre></div>
+  <h4>Method Overriding (Run-time)</h4>
+  <div class="def">Parent class এর একটি method কে Child class এ <b>একই নাম, একই parameter ও একই return type</b> দিয়ে <b>নতুনভাবে লেখা</b>। C++ এ parent এর method <code>virtual</code> হতে হয়, তাহলে parent pointer দিয়েও child এর version চলে।</div>
+  <div class="code" data-title="overriding.cpp"><script type="text/plain">
+#include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    virtual double area() { return 0; }   // virtual = override যোগ্য
+    virtual ~Shape() {}
+};
+
+class Circle : public Shape {
+    double r;
+public:
+    Circle(double r) : r(r) {}
+    double area() override { return 3.1416 * r * r; }
+};
+
+class Rectangle : public Shape {
+    double w, h;
+public:
+    Rectangle(double w, double h) : w(w), h(h) {}
+    double area() override { return w * h; }
+};
+
+int main() {
+    Shape* shapes[] = { new Circle(2), new Rectangle(4, 5) };
+    for (Shape* s : shapes) {
+        cout << s->area() << endl;   // runtime এ ঠিক হয় কোনটা চলবে
+        delete s;
+    }
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>12.5664
+20</pre></div>
+  <h4>Method Overloading vs Method Overriding</h4>
+  <p class="scroll-hint">👉 টেবিল ডানে-বামে স্ক্রল করুন</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>বিষয়</th><th>Overloading</th><th>Overriding</th></tr>
+    <tr><td>সংজ্ঞা</td><td>একই নাম, ভিন্ন parameter</td><td>একই নাম, একই parameter, child এ নতুনভাবে লেখা</td></tr>
+    <tr><td>Polymorphism এর ধরন</td><td>Compile-time (Static / Early binding)</td><td>Run-time (Dynamic / Late binding)</td></tr>
+    <tr><td>কোথায় ঘটে</td><td>একই class এর ভেতরে</td><td>Parent ও Child class এর মধ্যে</td></tr>
+    <tr><td>Inheritance লাগে?</td><td>না</td><td>হ্যাঁ, অবশ্যই</td></tr>
+    <tr><td>Parameter</td><td>ভিন্ন হতেই হবে (সংখ্যা/type/ক্রম)</td><td>হুবহু একই হতে হবে</td></tr>
+    <tr><td>Return type</td><td>ভিন্ন হতে পারে (কিন্তু শুধু এটা ভিন্ন হলে চলবে না)</td><td>একই (বা covariant)</td></tr>
+    <tr><td>virtual keyword (C++)</td><td>লাগে না</td><td>parent এ লাগে</td></tr>
+    <tr><td>উদ্দেশ্য</td><td>একই কাজ ভিন্ন ইনপুটে</td><td>parent এর আচরণ child অনুযায়ী বদলানো</td></tr>
+    <tr><td>উদাহরণ</td><td>add(int,int), add(double,double)</td><td>Shape::area() → Circle::area()</td></tr>
+  </table></div>
+</div>
+
+<!-- Mini project -->
+<div class="card">
+  <h3>🚀 চারটি স্তম্ভ একসাথে: Ride Sharing অ্যাপ (Pathao/Uber এর মতো)</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>স্তম্ভ</th><th>প্রজেক্টে কোথায়</th></tr>
+    <tr><td>💊 Encapsulation</td><td>Wallet এর <code>balance</code> private, শুধু <code>pay()</code> দিয়ে কমে</td></tr>
+    <tr><td>🎭 Abstraction</td><td>Vehicle abstract class, <code>fare()</code> pure virtual</td></tr>
+    <tr><td>🧬 Inheritance</td><td>Bike ও Car, Vehicle থেকে driver, ratePerKm পায়</td></tr>
+    <tr><td>🦎 Polymorphism</td><td><code>fare()</code> overriding (runtime), <code>book()</code> overloading (compile-time)</td></tr>
+  </table></div>
+  <div class="code" data-title="ride_app.cpp"><script type="text/plain">
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Wallet {                                   // Encapsulation
+private:
+    double balance;
+public:
+    Wallet(double b) : balance(b) {}
+    bool pay(double amt) {
+        if (amt <= balance) { balance -= amt; return true; }
+        return false;
+    }
+    double getBalance() { return balance; }
+};
+
+class Vehicle {                                  // Abstraction
+protected:
+    string driver;
+    double ratePerKm;
+public:
+    Vehicle(string d, double r) : driver(d), ratePerKm(r) {}
+    virtual double fare(double km) = 0;          // pure virtual
+    virtual string type() = 0;
+    string getDriver() { return driver; }
+    virtual ~Vehicle() {}
+};
+
+class Bike : public Vehicle {                    // Inheritance
+public:
+    Bike(string d) : Vehicle(d, 15) {}
+    double fare(double km) override { return 20 + km * ratePerKm; }   // Overriding
+    string type() override { return "Bike"; }
+};
+
+class Car : public Vehicle {
+public:
+    Car(string d) : Vehicle(d, 40) {}
+    double fare(double km) override { return 60 + km * ratePerKm; }
+    string type() override { return "Car"; }
+};
+
+class RideApp {
+public:
+    void book(Vehicle &v, double km, Wallet &w) {                    // Overloading #1
+        double f = v.fare(km);                                       // runtime polymorphism
+        cout << v.type() << " (" << v.getDriver() << ") - " << km << " km, Fare: "
+             << f << " Tk -> " << (w.pay(f) ? "Paid" : "Insufficient balance") << endl;
+    }
+    void book(Vehicle &v, double km, Wallet &w, double discount) {   // Overloading #2
+        double f = v.fare(km) - discount;
+        cout << v.type() << " (" << v.getDriver() << ") - " << km << " km, Fare: "
+             << f << " Tk (promo applied) -> " << (w.pay(f) ? "Paid" : "Insufficient balance") << endl;
+    }
+};
+
+int main() {
+    Wallet w(500);
+    Bike b("Rafi");
+    Car  c("Sumon");
+    RideApp app;
+    app.book(b, 5, w);          // 20 + 5*15 = 95
+    app.book(c, 8, w, 50);      // 60 + 8*40 - 50 = 330
+    cout << "Wallet balance: " << w.getBalance() << " Tk" << endl;
+    return 0;
+}
+</script></div>
+  <div class="output"><div class="oh">▶ Output</div><pre>Bike (Rafi) - 5 km, Fare: 95 Tk -> Paid
+Car (Sumon) - 8 km, Fare: 330 Tk (promo applied) -> Paid
+Wallet balance: 75 Tk</pre></div>
+</div>
+</section>
+
+<!-- ================= Cheat sheet ================= -->
+<section class="topic" id="s17" data-num="★" data-title="এক নজরে রিভিশন">
+<div class="topic-head"><div class="topic-num">★</div><h2>এক নজরে রিভিশন (Cheat Sheet)</h2></div>
+<div class="card">
+  <div class="cheat">
+    <div><b>Program</b>: কম্পিউটারের জন্য ধাপে ধাপে নির্দেশনা। <b>Structured</b> = function + top-down।</div>
+    <div><b>Variable</b>: নামযুক্ত মেমোরি। <b>Data type</b>: কত byte ও কী ধরনের ডেটা।</div>
+    <div><b>Array</b>: একই type, পাশাপাশি মেমোরি, index 0 থেকে। addr = base + i×size</div>
+    <div><b>Pointer</b>: address রাখে। <code>&amp;</code> = address দাও, <code>*</code> = ঠিকানার মান দাও।</div>
+    <div><b>String</b>: char array + <code>'\0'</code>। strlen, strcpy, strcat, strcmp।</div>
+    <div><b>struct</b>: আলাদা মেমোরি, size = যোগফল। <b>union</b>: শেয়ার্ড, size = সবচেয়ে বড়।</div>
+    <div><b>malloc</b>: ১ argument, garbage। <b>calloc</b>: ২ argument, সব 0। সবসময় <b>free()</b>।</div>
+    <div><b>Call by value</b>: কপি, আসল বদলায় না। <b>Reference</b>: address, আসল বদলায়।</div>
+    <div><b>x++</b>: আগে ব্যবহার, পরে বাড়াও। <b>++x</b>: আগে বাড়াও, পরে ব্যবহার।</div>
+    <div><b>Class</b>: নকশা। <b>Object</b>: বাস্তব নমুনা। <b>Attribute</b>: ডেটা। <b>Method</b>: কাজ।</div>
+    <div><b>Encapsulation</b>: ডেটা লুকাও। <b>Abstraction</b>: জটিলতা লুকাও।</div>
+    <div><b>Inheritance</b>: IS-A, reuse। <b>Overloading</b>: compile-time। <b>Overriding</b>: run-time + virtual।</div>
+  </div>
+</div>
+</section>
+<footer>📘 Structured Programming ও OOP লেকচার শিট · মোবাইল ও ডেস্কটপ উপযোগী</footer>
+</main>
+<button id="toTop" aria-label="উপরে যান">↑</button>
+
+<script>
+document.documentElement.classList.add('js');
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function bump(el){ if(!el) return; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+function shakeEl(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+
+/* ---------- theme ---------- */
+try { if (localStorage.getItem('lsTheme') === 'dark') document.documentElement.classList.add('dark'); } catch(e){}
+function syncThemeIcon(){ $('#themeBtn').textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙'; }
+syncThemeIcon();
+$('#themeBtn').onclick = () => {
+  const d = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('lsTheme', d ? 'dark' : 'light'); } catch(e){}
+  syncThemeIcon();
+};
+
+/* ---------- sidebar menu ---------- */
+const topics = [...document.querySelectorAll('.topic')];
+const menuList = $('#menuList'), roadmap = $('#roadmap');
+topics.forEach((t, i) => {
+  const li = document.createElement('li');
+  li.innerHTML = `<a href="#${t.id}" style="transition-delay:${0.03*i}s"><span class="num">${t.dataset.num}</span><span>${t.dataset.title}</span></a>`;
+  menuList.appendChild(li);
+  if (i < 16) {
+    const a = document.createElement('a');
+    a.href = '#' + t.id; a.textContent = t.dataset.title.split(/[:(]/)[0].trim();
+    roadmap.appendChild(a);
+    if (i < 15) { const s = document.createElement('span'); s.className = 'ar'; s.textContent = '→'; roadmap.appendChild(s); }
+  }
+});
+const sidebar = $('#sidebar'), overlay = $('#overlay');
+function openMenu(){ sidebar.classList.add('open'); overlay.classList.add('show'); }
+function closeMenu(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+$('#menuBtn').onclick = openMenu; $('#closeBtn').onclick = closeMenu; overlay.onclick = closeMenu;
+menuList.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+$('#menuSearch').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  menuList.querySelectorAll('li').forEach(li => li.style.display = li.textContent.toLowerCase().includes(q) ? '' : 'none');
+});
+// swipe to close on mobile
+let tx = null;
+sidebar.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+sidebar.addEventListener('touchend', e => { if (tx !== null && tx - e.changedTouches[0].clientX > 60) closeMenu(); tx = null; });
+
+/* ---------- scroll spy, progress, to-top ---------- */
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      menuList.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, { rootMargin: '-35% 0px -60% 0px' });
+topics.forEach(t => spy.observe(t));
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  $('#progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  $('#toTop').classList.toggle('show', h.scrollTop > 600);
+}, { passive: true });
+$('#toTop').onclick = () => window.scrollTo({ top: 0 });
+
+/* ---------- reveal ---------- */
+const rev = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('show'); rev.unobserve(en.target); } });
+}, { rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.card').forEach(c => rev.observe(c));
+
+/* ---------- flow steppers ---------- */
+document.querySelectorAll('.flow').forEach(flow => {
+  const steps = flow.querySelectorAll('.fstep'); let i = 0;
+  if (!steps.length) return;
+  setInterval(() => { steps.forEach(s => s.classList.remove('active')); steps[i].classList.add('active'); i = (i + 1) % steps.length; }, +(flow.dataset.speed || 1300));
+});
+(function(){ const chips = roadmap.querySelectorAll('a'); let i = 0;
+  setInterval(() => { chips.forEach(c => c.classList.remove('active')); chips[i].classList.add('active'); i = (i + 1) % chips.length; }, 900); })();
+
+/* ---------- code highlight + copy ---------- */
+const KW = new Set('int float double char void return if else for while do struct union typedef sizeof const unsigned long short class public private protected virtual override new delete this bool true false using namespace switch case break continue static enum NULL nullptr'.split(' '));
+const TY = new Set('string vector cout cin endl size_t FILE std'.split(' '));
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hl(src){
+  const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#\s*\w+(?:[ \t]*<[^>\n]*>)?)|(\b\d+(?:\.\d+)?f?\b)|([A-Za-z_]\w*)/gm;
+  let out = '', last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    const t = m[0]; let c = '';
+    if (m[1]) c = 'cm'; else if (m[2]) c = 'st'; else if (m[3]) c = 'pp'; else if (m[4]) c = 'nu';
+    else if (m[5]) { if (KW.has(t)) c = 'kw'; else if (TY.has(t)) c = 'ty'; else if (/^\s*\(/.test(src.slice(re.lastIndex))) c = 'fn'; }
+    out += c ? `<span class="${c}">${esc(t)}</span>` : esc(t);
+    last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+document.querySelectorAll('.code').forEach(box => {
+  const sc = box.querySelector('script'); if (!sc) return;
+  const src = sc.textContent.replace(/^\s*\n/, '').replace(/\s+$/, '');
+  box.innerHTML = `<div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>${box.dataset.title || 'code'}</span><button class="copy">📋 কপি</button></div><pre><code>${hl(src)}</code></pre>`;
+  box.querySelector('.copy').onclick = e => {
+    const done = () => { e.target.textContent = '✅ কপি হয়েছে'; setTimeout(() => e.target.textContent = '📋 কপি', 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(src).then(done, () => fallbackCopy(src, done)); else fallbackCopy(src, done);
+  };
+});
+function fallbackCopy(t, cb){ const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e){} ta.remove(); cb(); }
+
+/* ---------- 4. variable ---------- */
+let vAge = 20;
+function varDemo(v, code){
+  const old = vAge; vAge = v;
+  const el = $('#varVal'); el.textContent = v; bump(el);
+  $('#varLog').innerHTML = `${code}\n<span class="c">// address একই (0x7ffe10), শুধু ভেতরের মান ${old} → ${v}</span>`;
+}
+
+/* ---------- 5. operators ---------- */
+function bin8(n){ return ((n & 255) >>> 0).toString(2).padStart(8, '0'); }
+function opCalc(){
+  const a = parseInt($('#opA').value) || 0, b = parseInt($('#opB').value) || 0;
+  const rows = [
+    ['Arithmetic','a + b',a+b],['Arithmetic','a - b',a-b],['Arithmetic','a * b',a*b],
+    ['Arithmetic','a / b', b === 0 ? '❌ শূন্য দিয়ে ভাগ (Runtime error)' : Math.trunc(a/b)],
+    ['Arithmetic','a % b', b === 0 ? '❌ শূন্য দিয়ে ভাগ' : a % b],
+    ['Relational','a > b',+(a>b)],['Relational','a < b',+(a<b)],['Relational','a == b',+(a===b)],['Relational','a != b',+(a!==b)],
+    ['Logical','a && b',+(!!a && !!b)],['Logical','a || b',+(!!a || !!b)],['Logical','!a',+(!a)],
+    ['Bitwise','a & b',a&b],['Bitwise','a | b',a|b],['Bitwise','a ^ b',a^b],['Bitwise','a << 1',a<<1],['Bitwise','a >> 1',a>>1],
+    ['Ternary','a > b ? a : b',a>b?a:b]
+  ];
+  $('#opBody').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td><code>${esc(r[1])}</code></td><td>${r[2]}</td></tr>`).join('');
+  $('#opBin').innerHTML = `a = ${a} → <span class="y">${bin8(a)}</span>   b = ${b} → <span class="y">${bin8(b)}</span>   <span class="c">(নিচের ৮ বিট)</span>`;
+}
+$('#opA').addEventListener('input', opCalc); $('#opB').addEventListener('input', opCalc); opCalc();
+
+/* ---------- 7. array ---------- */
+let arrData = [10, 20, 30, 40, 50], arrBusy = false;
+function arrRender(){ $('#arrCells').innerHTML = arrData.map((v,i) => `<div class="cell" id="ac${i}"><div class="cv">${v}</div><div class="ci">[${i}]</div><div class="ca">${1000+i*4}</div></div>`).join(''); }
+function arrLog(h){ $('#arrLog').innerHTML = h; }
+async function arrTraverse(){
+  if (arrBusy) return; arrBusy = true; arrRender(); let sum = 0;
+  for (let i = 0; i < arrData.length; i++) {
+    const c = $('#ac'+i); c.classList.add('hi'); sum += arrData[i];
+    arrLog(`for (i = 0; i &lt; 5; i++)\n  i = ${i} → sum += arr[${i}] (${arrData[i]}) → <span class="y">sum = ${sum}</span>`);
+    await sleep(750); c.classList.remove('hi'); c.classList.add('done');
+  }
+  arrLog(`<span class="g">✅ Traversal শেষ! মোট যোগফল = ${sum}, গড় = ${(sum/arrData.length).toFixed(2)}</span>`);
+  arrBusy = false;
+}
+async function arrMax(){
+  if (arrBusy) return; arrBusy = true; arrRender(); let mx = arrData[0], mi = 0;
+  for (let i = 0; i < arrData.length; i++) {
+    const c = $('#ac'+i); c.classList.add('hi');
+    if (arrData[i] > mx) { mx = arrData[i]; mi = i; }
+    arrLog(`i = ${i}: arr[${i}] = ${arrData[i]} → এখন পর্যন্ত max = <span class="y">${mx}</span>`);
+    await sleep(700); c.classList.remove('hi');
+  }
+  $('#ac'+mi).classList.add('done'); bump($('#ac'+mi));
+  arrLog(`<span class="g">🏆 সর্বোচ্চ মান = ${mx}, index = ${mi}</span>`); arrBusy = false;
+}
+function arrIdxOk(i){
+  if (isNaN(i) || i < 0 || i >= arrData.length) {
+    arrLog(`<span class="e">arr[${isNaN(i)?'?':i}] → ❌ Out of bounds! বৈধ index 0 থেকে 4।\nC কোনো error দেয় না: garbage মান বা crash (Undefined Behaviour)।</span>`);
+    shakeEl($('#arrCells')); return false;
+  } return true;
+}
+function arrAccess(){ if (arrBusy) return; arrRender(); const i = parseInt($('#arrIdx').value); if (!arrIdxOk(i)) return;
+  const c = $('#ac'+i); c.classList.add('hi');
+  arrLog(`arr[${i}] = <span class="y">${arrData[i]}</span>\naddress = base + i × size = 1000 + ${i} × 4 = <span class="g">${1000+i*4}</span>  → সরাসরি সেখানে লাফ (O(1))`); }
+function arrUpdate(){ if (arrBusy) return; const i = parseInt($('#arrIdx').value), v = parseInt($('#arrVal').value) || 0; arrRender(); if (!arrIdxOk(i)) return;
+  const old = arrData[i]; arrData[i] = v; arrRender(); $('#ac'+i).classList.add('new');
+  arrLog(`arr[${i}] = ${v};  <span class="c">// ${old} মুছে ${v} বসলো</span>`); }
+function arrReset(){ if (arrBusy) return; arrData = [10,20,30,40,50]; arrRender(); arrLog('int arr[5] = {10, 20, 30, 40, 50};'); }
+arrRender();
+
+/* ---------- 8. pointer ---------- */
+let px = 10, pOn = true;
+function ptrRender(msg){
+  $('#ptrX').textContent = px; $('#ptrP').textContent = pOn ? '2048' : 'NULL';
+  $('#ptrArrow').classList.toggle('off', !pOn);
+  $('#ptrLog').innerHTML = (msg ? msg + '\n' : '') + `<span class="c">x = ${px} | &amp;x = 2048 | p = ${pOn ? 2048 : 'NULL'} | *p = ${pOn ? px : '⚠ অবৈধ'} | &amp;p = 4096</span>`;
+}
+function ptrDo(a){
+  if (a === 'assign') { pOn = true; ptrRender('p = &amp;x;  → p তে x এর address (2048) রাখা হলো, তীর x কে নির্দেশ করছে'); bump($('#ptrP')); }
+  else if (a === 'set50' || a === 'add5') {
+    if (!pOn) { ptrRender('<span class="e">❌ Segmentation fault! NULL pointer dereference করা যায় না</span>'); shakeEl($('#ptrPBox')); return; }
+    const old = px; px = a === 'set50' ? 50 : px + 5;
+    ptrRender(`${a === 'set50' ? '*p = 50;' : '*p = *p + 5;'}  → address 2048 এ গিয়ে মান ${old} থেকে <span class="g">${px}</span>। x সরাসরি না ছুঁয়েও বদলে গেল!`); bump($('#ptrX'));
+  }
+  else if (a === 'null') { pOn = false; ptrRender('p = NULL;  → p এখন কাউকেই নির্দেশ করে না'); bump($('#ptrP')); }
+  else { px = 10; pOn = true; ptrRender('int x = 10;  int *p = &amp;x;'); }
+}
+ptrDo('reset');
+
+/* ---------- 10. strings ---------- */
+let s1 = 'Hello', s2 = 'World', strBusy = false;
+function strRender(hiFrom){
+  const chars = s1.split('').slice(0, 24);
+  $('#strCells').innerHTML = chars.map((ch, i) => `<div class="cell${hiFrom !== undefined && i >= hiFrom ? ' new' : ''}" id="sc${i}"><div class="cv">${ch === ' ' ? '␣' : esc(ch)}</div><div class="ci">${i}</div></div>`).join('') + `<div class="cell nul" id="sc${chars.length}"><div class="cv">\\0</div><div class="ci">${chars.length}</div></div>`;
+}
+function strLog(h){ $('#strLog').innerHTML = h; }
+function strReset(){ if (strBusy) return; s1 = $('#sIn1').value; s2 = $('#sIn2').value; strRender(); strLog(`char s1[] = "${esc(s1)}";  char s2[] = "${esc(s2)}";`); }
+async function strLen(){
+  if (strBusy) return; strBusy = true; strRender();
+  for (let i = 0; i <= s1.length; i++) {
+    const c = $('#sc'+i); c.classList.add('hi');
+    strLog(i < s1.length ? `s[${i}] = '${esc(s1[i])}' ≠ '\\0' → count = ${i+1}` : `<span class="y">s[${i}] = '\\0' → থামো!</span>`);
+    await sleep(380); if (i < s1.length) c.classList.remove('hi');
+  }
+  strLog(`<span class="g">strlen(s1) = ${s1.length}</span>  <span class="c">// '\\0' গণনায় আসে না, কিন্তু মেমোরি লাগে ${s1.length+1} byte</span>`); strBusy = false;
+}
+function strCpy(){ if (strBusy) return; const old = s1; s1 = s2; strRender(0); strLog(`strcpy(s1, s2);  → "${esc(old)}" মুছে "<span class="g">${esc(s1)}</span>" কপি হলো ('\\0' সহ)`); }
+function strCat(){ if (strBusy) return; if ((s1 + s2).length > 24) { strLog('<span class="e">⚠️ জায়গা শেষ! বাস্তবে buffer overflow হতো। Reset করুন।</span>'); return; }
+  const from = s1.length; s1 = s1 + s2; strRender(from); strLog(`strcat(s1, s2);  → পুরনো '\\0' এর জায়গা থেকে "${esc(s2)}" বসলো → "<span class="g">${esc(s1)}</span>"`); }
+async function strCmp(){
+  if (strBusy) return; strBusy = true; strRender(); const n = Math.max(s1.length, s2.length);
+  for (let i = 0; i <= n; i++) {
+    const a = i < s1.length ? s1.charCodeAt(i) : 0, b = i < s2.length ? s2.charCodeAt(i) : 0, c = $('#sc'+i);
+    if (c) c.classList.add('hi');
+    if (a !== b) {
+      if (c) { c.classList.remove('hi'); c.classList.add('diff'); }
+      const r = a - b;
+      strLog(`index ${i}: '${a ? esc(String.fromCharCode(a)) : '\\0'}'(${a}) বনাম '${b ? esc(String.fromCharCode(b)) : '\\0'}'(${b}) → প্রথম অমিল!\n<span class="y">strcmp(s1, s2) → ${r < 0 ? 'ঋণাত্মক (<0)' : 'ধনাত্মক (>0)'}</span>  <span class="c">// "${esc(s1)}" ${r < 0 ? 'অভিধানে আগে আসে' : 'অভিধানে পরে আসে'} (ASCII পার্থক্য ${r})</span>`);
+      strBusy = false; return;
+    }
+    if (a === 0) break;
+    strLog(`index ${i}: '${esc(s1[i])}' == '${esc(s2[i])}' → মিলেছে, পরেরটা দেখি…`); await sleep(420); if (c) c.classList.remove('hi');
+  }
+  strLog('<span class="g">strcmp(s1, s2) = 0 → দুটো string হুবহু এক</span>'); strBusy = false;
+}
+function strRev(){ if (strBusy) return; s1 = s1.split('').reverse().join(''); strRender(0); strLog(`strrev(s1);  → "<span class="g">${esc(s1)}</span>"  <span class="c">// non-standard (Turbo C/MSVC)</span>`); }
+function strUpr(){ if (strBusy) return; s1 = s1.toUpperCase(); strRender(0); strLog(`strupr(s1);  → "<span class="g">${esc(s1)}</span>"  <span class="c">// GCC তে loop + toupper() ব্যবহার করুন</span>`); }
+strReset();
+
+/* ---------- 11. union ---------- */
+const ub = new DataView(new ArrayBuffer(4)); let uLast = 'i';
+function unionRender(msg){
+  $('#uBytes').innerHTML = [0,1,2,3].map(k => `<div class="byte">${ub.getUint8(k).toString(16).padStart(2,'0').toUpperCase()}<small>byte ${k}</small></div>`).join('');
+  const i = ub.getInt32(0, true), f = ub.getFloat32(0, true), cc = ub.getUint8(0);
+  const fs = (f !== 0 && Math.abs(f) < 1e-3) ? f.toExponential(3) : +f.toFixed(4);
+  const cs = cc >= 32 && cc < 127 ? `'${esc(String.fromCharCode(cc))}'` : `(ASCII ${cc})`;
+  ['i','c','f'].forEach(k => $('#ub-'+k).classList.toggle('on', k === uLast));
+  $('#uLog').innerHTML = `${msg}\n<span class="${uLast==='i'?'g':'e'}">d.i = ${i}</span>   <span class="${uLast==='c'?'g':'y'}">d.c = ${cs}</span>   <span class="${uLast==='f'?'g':'e'}">d.f = ${fs}</span>\n<span class="c">// সবুজ = সর্বশেষ লেখা member (সঠিক), বাকিরা একই byte ভিন্নভাবে পড়ছে</span>`;
+  document.querySelectorAll('#uBytes .byte').forEach(b => bump(b));
+}
+function unionSet(k){
+  uLast = k;
+  if (k === 'i') { ub.setInt32(0, 65, true); unionRender('d.i = 65;  → 4 byte এ 65 লেখা হলো'); }
+  if (k === 'c') { ub.setUint8(0, 66); unionRender("d.c = 'B';  → শুধু byte 0 বদলালো (66), তাই d.i ও বদলে গেল!"); }
+  if (k === 'f') { ub.setFloat32(0, 3.5, true); unionRender('d.f = 3.5;  → একই ৪ byte এ float এর bit pattern বসলো, i ও c নষ্ট!'); }
+}
+ub.setInt32(0, 65, true); unionRender('union Data d;  d.i = 65;');
+
+/* ---------- 12. heap ---------- */
+let heap = [], allocs = [], heapBusy = false;
+const SYS = [2, 3, 11, 17];
+function heapInit(){ heap = Array.from({length:20}, (_, i) => SYS.includes(i) ? {s:'sys', v:'used'} : {s:'free', v:''}); allocs = []; }
+function heapRender(){ $('#heap').innerHTML = heap.map((h, i) => `<div class="hc ${h.s === 'free' ? '' : h.s}" id="hc${i}">${h.v}</div>`).join(''); }
+function heapLog(h){ $('#heapLog').innerHTML = h; }
+async function heapAlloc(type){
+  if (heapBusy) return; heapBusy = true; const n = 5; let start = -1;
+  for (let i = 0; i <= 20 - n; i++) { if (heap.slice(i, i+n).every(h => h.s === 'free')) { start = i; break; } }
+  if (start < 0) { heapLog('<span class="e">❌ পাশাপাশি ৫টি খালি ঘর নেই → malloc/calloc NULL রিটার্ন করলো!\nসবসময় if (ptr == NULL) চেক করুন।</span>'); shakeEl($('#heap')); heapBusy = false; return; }
+  const name = 'ptr' + (allocs.length + 1), cells = [];
+  for (let k = 0; k < n; k++) {
+    const i = start + k; cells.push(i);
+    const g = [1543, -9821, 32767, 0, -1, 4096, 77, -30215, 865][Math.floor(Math.random()*9)];
+    heap[i] = {s:'m', v: String(g)}; heapRender(); await sleep(120);
+  }
+  if (type === 'c') {
+    heapLog(`calloc(5, sizeof(int)) → জায়গা পেয়েছি… এখন প্রতিটি byte 0 করে পরিষ্কার করছি 🧹`);
+    await sleep(350);
+    for (const i of cells) { heap[i] = {s:'c', v:'0'}; heapRender(); $('#hc'+i).classList.add('cleaning'); await sleep(170); }
+    heapLog(`<span class="g">${name} = calloc(5, sizeof(int));</span>\n→ address ${1000+start*4} থেকে 20 byte, <span class="g">সব মান 0</span> (পরিষ্কারে সামান্য বাড়তি সময় লাগলো)`);
+  } else {
+    heapLog(`<span class="e">${name} = malloc(5 * sizeof(int));</span>\n→ address ${1000+start*4} থেকে 20 byte, কিন্তু ভেতরে <span class="y">আগের garbage মান</span>! নিজে মান বসাতে হবে।`);
+  }
+  allocs.push({name, cells, type}); heapBusy = false;
+}
+async function heapFree(){
+  if (heapBusy) return; const a = allocs.pop();
+  if (!a) { heapLog('<span class="y">free করার মতো কোনো pointer নেই।</span>'); return; }
+  heapBusy = true;
+  for (const i of a.cells) { heap[i] = {s:'free', v:''}; heapRender(); await sleep(90); }
+  heapLog(`<span class="g">free(${a.name}); ${a.name} = NULL;</span>\n→ 20 byte Heap এ ফেরত গেল, অন্য কেউ এখন ব্যবহার করতে পারবে ✅`); heapBusy = false;
+}
+function heapLeak(){
+  if (heapBusy) return; const a = allocs.pop();
+  if (!a) { heapLog('<span class="y">আগে malloc/calloc করুন।</span>'); return; }
+  a.cells.forEach(i => heap[i] = {s:'leak', v:'leak'}); heapRender();
+  heapLog(`<span class="e">${a.name} = NULL;  // free() না করেই!</span>\n→ ঠিকানা হারিয়ে গেল, এই 20 byte আর কখনো free করা যাবে না = <span class="e">Memory Leak 💀</span>\nবারবার হলে প্রোগ্রাম ধীরে ধীরে সব মেমোরি খেয়ে ফেলে।`);
+}
+function heapReset(){ if (heapBusy) return; heapInit(); heapRender(); heapLog('Heap খালি। (ধূসর ঘরগুলো অন্য প্রোগ্রাম ব্যবহার করছে)'); }
+heapReset();
+
+/* ---------- 13. call by ---------- */
+let cbA = 10, cbB = 20, cbBusy = false;
+function setV(id, v, cls){ const b = $(id); b.querySelector('span').textContent = v; b.className = 'vbox' + (cls ? ' ' + cls : ''); bump(b); }
+function cbLog(h){ $('#cbLog').innerHTML = h; }
+async function cbRun(mode){
+  if (cbBusy) return; cbBusy = true; const fn = $('#cbFn');
+  setV('#cbA', cbA); setV('#cbB', cbB);
+  fn.classList.remove('dim');
+  if (mode === 'val') {
+    $('#cbFnT').textContent = 'swapByValue(int x, int y)';
+    cbLog('① কল হলো: a ও b এর <span class="y">মানের কপি</span> x ও y তে গেল (ফটোকপি)');
+    setV('#cbX', cbA, 'cp'); setV('#cbY', cbB, 'cp'); await sleep(1300);
+    cbLog('② ফাংশনের ভেতরে x ও y swap হলো…');
+    setV('#cbX', cbB, 'cp'); setV('#cbY', cbA, 'cp'); await sleep(1300);
+    cbLog(`③ ফাংশন শেষ → x, y মুছে গেল।\n<span class="e">main এ a = ${cbA}, b = ${cbB}: কোনো পরিবর্তন নেই ❌</span>`);
+    await sleep(700); fn.classList.add('dim'); setV('#cbX', '-'); setV('#cbY', '-');
+  } else {
+    $('#cbFnT').textContent = 'swapByRef(int *x, int *y)';
+    cbLog('① কল হলো: a ও b এর <span class="g">address</span> (1000, 1004) গেল। x → a, y → b');
+    setV('#cbX', '→1000', 'link'); setV('#cbY', '→1004', 'link');
+    $('#cbA').classList.add('link'); $('#cbB').classList.add('link'); await sleep(1400);
+    cbLog('② *x ও *y swap: address এ গিয়ে আসল মানই বদলানো হচ্ছে…');
+    [cbA, cbB] = [cbB, cbA]; setV('#cbA', cbA, 'link'); setV('#cbB', cbB, 'link'); await sleep(1300);
+    cbLog(`③ ফাংশন শেষ।\n<span class="g">main এ এখন a = ${cbA}, b = ${cbB}: সত্যিই swap হয়েছে ✅</span>`);
+    await sleep(700); fn.classList.add('dim'); setV('#cbX', '-'); setV('#cbY', '-'); setV('#cbA', cbA); setV('#cbB', cbB);
+  }
+  cbBusy = false;
+}
+function cbReset(){ if (cbBusy) return; cbA = 10; cbB = 20; setV('#cbA', 10); setV('#cbB', 20); setV('#cbX', '-'); setV('#cbY', '-'); $('#cbFn').classList.add('dim'); $('#cbFnT').textContent = 'swap( ? )'; cbLog('int a = 10, b = 20;'); }
+
+/* ---------- 14. inc/dec ---------- */
+let ix = 5, incHist = [];
+function incReset(){ ix = parseInt($('#incX').value) || 0; incHist = []; setV('#incXB', ix); setV('#incYB', '-'); $('#incSteps').innerHTML = ''; $('#incLog').textContent = `int x = ${ix}, y;`; }
+function incDo(op){
+  const b = ix; let y, st;
+  if (op === 'x++') { y = ix; ix++; st = [`ধাপ ১ (আগে ব্যবহার): x এর বর্তমান মান <b>${b}</b> y তে বসলো → y = ${y}`, `ধাপ ২ (পরে বাড়াও): x ১ বাড়লো → x = ${ix}`]; }
+  if (op === '++x') { ix++; y = ix; st = [`ধাপ ১ (আগে বাড়াও): x ১ বাড়লো → x = ${ix}`, `ধাপ ২ (পরে ব্যবহার): নতুন মান <b>${y}</b> y তে বসলো → y = ${y}`]; }
+  if (op === 'x--') { y = ix; ix--; st = [`ধাপ ১ (আগে ব্যবহার): x এর বর্তমান মান <b>${b}</b> y তে বসলো → y = ${y}`, `ধাপ ২ (পরে কমাও): x ১ কমলো → x = ${ix}`]; }
+  if (op === '--x') { ix--; y = ix; st = [`ধাপ ১ (আগে কমাও): x ১ কমলো → x = ${ix}`, `ধাপ ২ (পরে ব্যবহার): নতুন মান <b>${y}</b> y তে বসলো → y = ${y}`]; }
+  $('#incSteps').innerHTML = st.map(s => `<li>${s}</li>`).join('');
+  setTimeout(() => setV('#incYB', y), op[0] === 'x' ? 150 : 650);
+  setTimeout(() => setV('#incXB', ix), op[0] === 'x' ? 650 : 150);
+  incHist.push(`y = ${op};   // y = ${y}, x = ${ix}`); if (incHist.length > 6) incHist.shift();
+  $('#incLog').textContent = incHist.join('\n');
+}
+incReset();
+
+/* ---------- 15. object factory ---------- */
+const people = [['Rahim',101,3.80],['Karim',102,3.20],['Salma',103,3.95],['Nadia',104,3.45],['Tanvir',105,3.60],['Mitu',106,2.90]];
+const grads = ['linear-gradient(135deg,#ef4444,#f97316)','linear-gradient(135deg,#10b981,#059669)','linear-gradient(135deg,#3b82f6,#6366f1)','linear-gradient(135deg,#a855f7,#ec4899)','linear-gradient(135deg,#f59e0b,#d97706)','linear-gradient(135deg,#06b6d4,#0e7490)'];
+let objN = 0;
+function newObject(){
+  if (objN >= people.length) { $('#objLog').innerHTML = '<span class="y">ডেমোতে ৬টি পর্যন্ত। বাস্তবে মেমোরি থাকা পর্যন্ত যত খুশি object বানানো যায়!</span>'; return; }
+  const [n, r, c] = people[objN], k = objN++;
+  const d = document.createElement('div'); d.className = 'obj'; d.style.background = grads[k];
+  d.innerHTML = `<div class="on">s${k+1} : Student</div>name = "${n}"<br>roll = ${r}<br>cgpa = ${c.toFixed(2)}<br><button onclick="objCall(this,'info',${k})">showInfo()</button><button onclick="objCall(this,'merit',${k})">isMeritorious()</button><div class="bub">…</div>`;
+  $('#objs').appendChild(d);
+  $('#objLog').innerHTML = `<span class="g">Student s${k+1}("${n}", ${r}, ${c.toFixed(2)});</span>  <span class="c">// Constructor চললো, নতুন object মেমোরিতে তৈরি</span>`;
+}
+function objCall(btn, m, k){
+  const [n, r, c] = people[k], b = btn.parentElement.querySelector('.bub');
+  b.textContent = m === 'info' ? `Roll ${r}: ${n} (CGPA ${c})` : (c >= 3.5 ? 'true ✅ Merit list এ আছে' : 'false ❌ Merit list এ নেই');
+  bump(b);
+  $('#objLog').innerHTML = `s${k+1}.${m === 'info' ? 'showInfo' : 'isMeritorious'}();  <span class="c">// একই method, কিন্তু s${k+1} এর নিজস্ব ডেটা ব্যবহার করলো</span>`;
+}
+function clearObjects(){ objN = 0; $('#objs').innerHTML = ''; $('#objLog').innerHTML = '<span class="y">~Student() Destructor চললো, সব object মেমোরি থেকে মুছে গেল।</span>'; }
+
+/* ---------- 16. encapsulation ---------- */
+let bal = 0;
+function encDo(a){
+  const amt = parseFloat($('#encAmt').value) || 0, L = $('#encLog'), balEl = $('#encBal');
+  if (a === 'direct') { L.innerHTML = `<span class="e">acc.balance = 1000000;\n❌ compile error: 'double BankAccount::balance' is private within this context\n🔒 বাইরে থেকে সরাসরি private ডেটা ছোঁয়া যাবে না!</span>`; shakeEl($('#vault')); return; }
+  if (a === 'get') { L.innerHTML = `acc.getBalance()  → <span class="g">${bal.toFixed(2)}</span>  <span class="c">// শুধু পড়া যায়, বদলানো যায় না</span>`; bump(balEl); return; }
+  if (a === 'dep') {
+    if (amt <= 0) { L.innerHTML = `<span class="y">acc.deposit(${amt}) → validation ব্যর্থ: amount অবশ্যই ধনাত্মক। balance অপরিবর্তিত।</span>`; shakeEl($('#vault')); return; }
+    bal += amt; L.innerHTML = `<span class="g">acc.deposit(${amt}) ✅ যাচাই করে জমা হলো</span>`;
+  }
+  if (a === 'wd') {
+    if (amt <= 0 || amt > bal) { L.innerHTML = `<span class="e">acc.withdraw(${amt}) → false ❌ ${amt > bal ? 'অপর্যাপ্ত ব্যালেন্স' : 'অবৈধ amount'}। method নিজেই ডেটা রক্ষা করলো।</span>`; shakeEl($('#vault')); return; }
+    bal -= amt; L.innerHTML = `<span class="g">acc.withdraw(${amt}) → true ✅</span>`;
+  }
+  balEl.textContent = bal.toFixed(2) + ' Tk'; bump(balEl);
+}
+
+/* ---------- abstraction ---------- */
+let absBusy = false;
+async function absStart(){
+  if (absBusy) return; absBusy = true; const sp = document.querySelectorAll('#absSteps span'), L = $('#absLog');
+  sp.forEach(s => s.classList.remove('on'));
+  if ($('#absShow').checked) {
+    for (const s of sp) { s.classList.add('on'); L.innerHTML = `<span class="c">[ভেতরে লুকানো] ${s.textContent} চলছে…</span>`; await sleep(600); }
+  }
+  L.innerHTML = '<span class="g">🚗 car.start() → গাড়ি চালু হয়েছে!</span>' + ($('#absShow').checked ? '\n<span class="c">ব্যবহারকারী এই ৪টি ধাপ কখনো দেখে না। এটাই Abstraction।</span>' : '\n<span class="c">ভেতরে কী হলো জানতে চেকবক্সে টিক দিন।</span>');
+  absBusy = false;
+}
+
+/* ---------- polymorphism ---------- */
+function polyShow(k){
+  const map = {
+    circle: ['sh-circle', 'Circle::area() → 3.1416 × 2 × 2 = 12.5664', 'new Circle(2)'],
+    rect:   ['sh-rect',   'Rectangle::area() → 4 × 5 = 20', 'new Rectangle(4, 5)'],
+    tri:    ['sh-tri',    'Triangle::area() → 0.5 × 6 × 4 = 12', 'new Triangle(6, 4)']
+  }[k];
+  $('#polyStage').innerHTML = `<div class="shape ${map[0]}"></div>`;
+  $('#polyLog').innerHTML = `Shape *s = ${map[2]};\ns-&gt;area();   <span class="c">// pointer এর type Shape, কিন্তু runtime এ আসল object দেখে</span>\n<span class="g">→ ${map[1]}</span>`;
+}
+function ovl(i){
+  const sig = document.querySelectorAll('#sigList div'); sig.forEach((d, j) => d.classList.toggle('on', i === j));
+  const r = [['calc.add(2, 3)', '২টি int argument', '5'], ['calc.add(2.5, 3.1)', '২টি double argument', '5.6'], ['calc.add(1, 2, 3)', '৩টি int argument', '6']][i];
+  $('#ovlLog').innerHTML = `${r[0]}  <span class="c">// ${r[1]} দেখে compile time এই version ঠিক হলো</span>\n<span class="g">→ ${r[2]}</span>`;
+}
+</script>
+</body>
+</html>
